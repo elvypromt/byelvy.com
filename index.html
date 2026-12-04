@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>elvy — ИИ-видео, моушн и инструменты</title>
-<meta name="description" content="Эльвира: ИИ-видео и моушн. Работы, готовые наборы и инструменты, на которых я их делаю.">
+<title>by elvy — кино, реклама и мультфильмы словами</title>
+<meta name="description" content="ИИ-видео: реклама, кино-сцены, мультсериалы и моушн. Книги о кино, курсы и Telegram-боты.">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238E7CFF'/%3E%3Cstop offset='.55' stop-color='%23FF9EC4'/%3E%3Cstop offset='1' stop-color='%237FD3FF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='Helvetica,Arial' font-size='38' font-weight='300' fill='white' text-anchor='middle'%3Ee%3C/text%3E%3C/svg%3E">
-<meta property="og:title" content="elvy — ИИ-видео, моушн и инструменты">
-<meta property="og:description" content="Работы, готовые наборы и инструменты, на которых я делаю ИИ-видео.">
+<meta property="og:title" content="by elvy — кино, реклама и мультфильмы словами">
+<meta property="og:description" content="ИИ-видео, книги о кино, курсы и Telegram-боты.">
 <meta property="og:url" content="https://byelvy.com/">
 <style>
 /* шрифт Geologica встроен в файл, чтобы страница работала без интернета */
@@ -214,7 +214,7 @@ img, svg { display: block; }
 }
 @keyframes drop { from { opacity: 0; transform: translate(-50%, -24px); } }
 .logo { font-weight: 600; font-size: 21px; letter-spacing: -.04em; }
-.logo span { font-weight: 250; color: var(--ink-3); }
+.logo span { font-weight: 250; color: var(--ink-3); margin-right: 3px; }
 .nav-links { display: flex; gap: 4px; position: relative; }
 .nav-links a {
   position: relative; z-index: 1;
@@ -294,9 +294,9 @@ img, svg { display: block; }
 }
 .hero-card h1 {
   margin: 0 0 12px;
-  font-weight: 450; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.08; letter-spacing: -.03em;
+  font-weight: 450; font-size: clamp(27px, 3vw, 40px); line-height: 1.1; letter-spacing: -.03em;
 }
-.hero-card p { margin: 0 0 28px; color: var(--ink-2); font-size: 18px; max-width: 46ch; }
+.hero-card p { margin: 0 0 26px; color: var(--ink-2); font-size: 17px; max-width: 52ch; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .scroll-hint {
   position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
@@ -315,56 +315,76 @@ section { scroll-margin-top: 100px; }
 .head h2 { margin: 0; font-weight: 300; font-size: clamp(40px, 5.4vw, 72px); line-height: 1; letter-spacing: -.045em; }
 .head p { margin: 0; max-width: 40ch; color: var(--ink-2); }
 
-/* ---------- работы ---------- */
-.works {
-  display: grid; gap: 16px;
-  grid-template-columns: repeat(6, 1fr);
-  grid-auto-rows: 210px;
-}
-.work { grid-column: span 2; grid-row: span 2; overflow: hidden; border-radius: var(--r-lg); position: relative; cursor: pointer; }
-.work.wide { grid-column: span 4; }
-.work.tall { grid-row: span 3; }
-.work.short { grid-row: span 1; }
-.poster {
-  position: absolute; inset: 0;
-  background-size: 160% 160%;
-  transition: transform 1.2s var(--ease);
-  animation: pan 18s ease-in-out infinite alternate;
-}
-.work:hover .poster { transform: scale(1.06); }
+/* ---------- обложки-градиенты (книги, окна) ---------- */
 @keyframes pan { to { background-position: 100% 100%; } }
+.p1, .p2, .p3, .p4, .p5 { background-size: 170% 170%; animation: pan 18s ease-in-out infinite alternate; }
 .p1 { background-image: radial-gradient(at 20% 30%, var(--c1), transparent 55%), radial-gradient(at 80% 70%, var(--c2), transparent 55%), linear-gradient(160deg, #241E4E, #0F1F3A); }
-.p2 { background-image: radial-gradient(at 70% 20%, var(--c3), transparent 50%), radial-gradient(at 20% 90%, var(--c1), transparent 60%), linear-gradient(200deg, #F7E8F0, #C9D6FF); }
+.p2 { background-image: radial-gradient(at 70% 20%, var(--c3), transparent 50%), radial-gradient(at 20% 90%, var(--c1), transparent 60%), linear-gradient(200deg, #3A2B5E, #1B2A4A); }
 .p3 { background-image: radial-gradient(at 50% 50%, var(--c2), transparent 50%), linear-gradient(120deg, #2A1530, #12122A); }
 .p4 { background-image: radial-gradient(at 30% 70%, var(--c3), transparent 55%), radial-gradient(at 90% 10%, var(--c2), transparent 50%), linear-gradient(30deg, #1A2B3A, #3B2A5A); }
-.p5 { background-image: radial-gradient(at 60% 40%, var(--c1), transparent 60%), linear-gradient(90deg, #E8ECFF, #FFE9F2); }
-.work-info {
-  position: absolute; left: 12px; right: 12px; bottom: 12px;
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 14px 14px 14px 20px; border-radius: var(--r-md);
-  color: #fff;
-  background: rgba(20, 18, 40, .28);
+.p5 { background-image: radial-gradient(at 60% 40%, var(--c1), transparent 60%), radial-gradient(at 10% 90%, var(--c3), transparent 50%), linear-gradient(90deg, #1E2040, #40224A); }
+
+/* ---------- фильтр работ ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.chip {
+  font: inherit; font-size: 15px; padding: 10px 16px; border: 0; border-radius: 999px; cursor: pointer;
+  color: var(--ink-2); background: var(--glass);
+  -webkit-backdrop-filter: blur(16px) saturate(180%); backdrop-filter: blur(16px) saturate(180%);
+  box-shadow: inset 0 1px 0 var(--edge);
+  transition: transform .4s var(--spring), color .3s, background .3s;
+}
+.chip:hover { transform: translateY(-1px); color: var(--ink); }
+.chip small { margin-left: 8px; font-size: 13px; color: var(--ink-3); }
+.chip[aria-pressed="true"] { color: #fff; background: linear-gradient(135deg, color-mix(in oklab, var(--c1) 92%, #000), color-mix(in oklab, var(--c2) 85%, #000)); }
+.chip[aria-pressed="true"] small { color: rgba(255,255,255,.75); }
+
+/* ---------- работы ---------- */
+.reels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.reel {
+  position: relative; aspect-ratio: 9 / 16; overflow: hidden; cursor: pointer;
+  border-radius: var(--r-lg); color: #fff;
+  background: linear-gradient(160deg, #241E4E, #0F1F3A);
+  box-shadow: var(--shadow);
+}
+.reel[hidden] { display: none; }
+.reel.big { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+.reel img, .reel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease), opacity .5s var(--ease); }
+.reel video { opacity: 0; }
+.reel.playing video { opacity: 1; }
+.reel:hover img, .reel:hover video { transform: scale(1.05); }
+.reel-info {
+  position: absolute; left: 10px; right: 10px; bottom: 10px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 12px 12px 12px 16px; border-radius: var(--r-md);
+  background: rgba(20, 18, 40, .34);
   -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.25);
-  transform: translateY(6px); transition: transform .5s var(--spring);
+  transform: translateY(4px); transition: transform .5s var(--spring);
 }
-.work:hover .work-info { transform: none; }
-.work-info b { display: block; font-weight: 500; font-size: 17px; letter-spacing: -.01em; }
-.work-info small { font-size: 13px; opacity: .75; }
+.reel:hover .reel-info { transform: none; }
+.reel-info b { display: block; font-weight: 500; font-size: 16px; line-height: 1.2; letter-spacing: -.01em; }
+.reel-info small { font-size: 13px; opacity: .78; }
+.reel.big .reel-info b { font-size: 22px; }
 .play {
-  flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
   background: rgba(255,255,255,.22); box-shadow: inset 0 1px 0 rgba(255,255,255,.4);
   transition: transform .5s var(--spring), background .3s;
 }
-.work:hover .play { transform: scale(1.12); background: rgba(255,255,255,.35); }
-.play svg { width: 16px; height: 16px; margin-left: 2px; }
+.reel:hover .play { transform: scale(1.12); background: rgba(255,255,255,.35); }
+.play svg { width: 14px; height: 14px; margin-left: 2px; }
+
+/* ---------- что я делаю ---------- */
+.svc { display: grid; grid-template-columns: repeat(3, 1fr); padding: 14px; }
+.svc div { padding: 24px 26px; }
+.svc h3 { margin: 0 0 8px; font-weight: 500; font-size: 19px; letter-spacing: -.015em; }
+.svc p { margin: 0; font-size: 15.5px; color: var(--ink-2); }
 
 /* ---------- как я работаю ---------- */
-.flow-wrap { padding: 44px; }
+.flow-wrap { padding: 36px; }
 .flow { display: flex; align-items: stretch; }
 .node {
   flex: 1 1 0; min-width: 0;
-  padding: 22px 20px 20px; border-radius: var(--r-md);
+  padding: 20px 16px 18px; border-radius: var(--r-md);
   background: var(--glass-strong);
   box-shadow: inset 0 1px 0 var(--edge), 0 8px 24px -14px rgba(40,30,90,.35);
   opacity: .35; transform: translateY(10px) scale(.98);
@@ -373,12 +393,12 @@ section { scroll-margin-top: 100px; }
 .node.lit { opacity: 1; transform: none; box-shadow: inset 0 1px 0 var(--edge), 0 0 0 1px color-mix(in oklab, var(--c1) 35%, transparent), 0 14px 34px -14px color-mix(in oklab, var(--c1) 60%, transparent); }
 .node .n {
   display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
-  font-size: 13px; font-weight: 600; color: #fff; margin-bottom: 16px;
+  font-size: 13px; font-weight: 600; color: #fff; margin-bottom: 14px;
   background: linear-gradient(135deg, var(--c1), var(--c2));
 }
-.node b { display: block; font-weight: 500; font-size: 18px; letter-spacing: -.015em; margin-bottom: 4px; }
-.node p { margin: 0; font-size: 14.5px; line-height: 1.45; color: var(--ink-2); }
-.wire { flex: 0 0 34px; align-self: center; height: 2px; position: relative; overflow: hidden; border-radius: 2px; background: var(--edge-2); }
+.node b { display: block; font-weight: 500; font-size: 17px; letter-spacing: -.015em; margin-bottom: 4px; }
+.node p { margin: 0; font-size: 14px; line-height: 1.42; color: var(--ink-2); }
+.wire { flex: 0 0 22px; align-self: center; height: 2px; position: relative; overflow: hidden; border-radius: 2px; background: var(--edge-2); }
 .wire::after {
   content: ''; position: absolute; inset: 0;
   background: linear-gradient(90deg, transparent, var(--c1), var(--c2), transparent);
@@ -386,35 +406,109 @@ section { scroll-margin-top: 100px; }
 }
 .wire.lit::after { animation: current 1.8s var(--ease) infinite; }
 @keyframes current { to { transform: translateX(100%); } }
-.flow-note { margin: 28px 0 0; color: var(--ink-3); font-size: 15px; }
+@keyframes current-v { to { transform: translateY(100%); } }
 
-/* ---------- магазин ---------- */
-.shop { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.product { padding: 30px; display: flex; flex-direction: column; min-height: 360px; transition: transform .6s var(--spring); }
-.product:hover { transform: translateY(-4px); }
-.product.featured { grid-row: span 2; min-height: 0; }
-.ptype { font-size: 14px; color: var(--ink-3); margin-bottom: 18px; }
-.product h3 { margin: 0 0 10px; font-weight: 450; font-size: 26px; line-height: 1.12; letter-spacing: -.025em; }
-.product p { margin: 0; color: var(--ink-2); font-size: 15.5px; }
-.product ul { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 15px; color: var(--ink-2); }
-.product li { display: flex; gap: 10px; }
-.product li::before { content: ''; flex: none; width: 6px; height: 6px; margin-top: .62em; border-radius: 50%; background: var(--c1); }
-.buy { margin-top: auto; padding-top: 28px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.price { font-size: 28px; font-weight: 400; letter-spacing: -.03em; }
-.price s { font-size: 16px; color: var(--ink-3); margin-left: 6px; }
+/* ---------- книги ---------- */
+.books { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.book { padding: 14px 14px 22px; display: flex; flex-direction: column; cursor: pointer; transition: transform .6s var(--spring); }
+.book:hover { transform: translateY(-4px); }
+.book.wide { grid-column: span 2; }
 .cover {
-  height: 200px; margin: -14px -14px 26px; border-radius: var(--r-md);
-  background-size: 180% 180%; animation: pan 14s ease-in-out infinite alternate;
+  aspect-ratio: 4 / 3; border-radius: var(--r-md); padding: 18px; color: #fff;
+  display: flex; flex-direction: column; justify-content: space-between;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.3);
 }
+.book.wide .cover { aspect-ratio: auto; min-height: 190px; flex: 1; }
+.cover small { font-size: 13px; opacity: .85; }
+.cover b { font-weight: 250; font-size: 56px; line-height: .9; letter-spacing: -.05em; }
+.cover span { display: block; margin-top: 8px; font-size: 13.5px; line-height: 1.3; opacity: .9; max-width: 22ch; }
+.book h3 { margin: 18px 8px 6px; font-weight: 500; font-size: 20px; line-height: 1.15; letter-spacing: -.02em; }
+.book p { margin: 0 8px; font-size: 14.5px; color: var(--ink-2); }
+.book .meta { margin: 14px 8px 0; padding-top: 0; font-size: 13.5px; color: var(--ink-3); display: flex; gap: 10px; align-items: center; }
+.badge { padding: 3px 10px; border-radius: 999px; font-size: 12.5px; color: var(--ink-2); background: var(--glass-strong); box-shadow: inset 0 1px 0 var(--edge); }
 
-/* ---------- контакты ---------- */
-.contact { padding: 64px 56px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: end; overflow: hidden; }
-.contact h2 { margin: 0 0 16px; font-weight: 300; font-size: clamp(44px, 6vw, 84px); line-height: .95; letter-spacing: -.05em; }
-.contact p { margin: 0; color: var(--ink-2); max-width: 38ch; }
-.links { display: grid; gap: 10px; }
-.links .btn { justify-content: space-between; width: 100%; --pad: 18px 22px; }
-footer { width: var(--wrap); margin: 0 auto; padding: 40px 0 48px; display: flex; justify-content: space-between; color: var(--ink-3); font-size: 14px; }
+/* ---------- курсы ---------- */
+.courses { padding: 10px; }
+.course {
+  display: grid; grid-template-columns: 96px minmax(0, 1fr) minmax(0, 1.25fr); gap: 8px 28px; align-items: start;
+  padding: 22px 22px; border-radius: var(--r-md); cursor: pointer;
+  transition: background .3s var(--ease);
+}
+.course + .course { box-shadow: inset 0 1px 0 var(--edge-2); }
+.course:hover { background: var(--glass-strong); }
+.course .num { font-weight: 250; font-size: 40px; line-height: 1; letter-spacing: -.04em; }
+.course .num span { display: block; margin-top: 6px; font-weight: 330; font-size: 13px; letter-spacing: 0; color: var(--ink-3); }
+.course h3 { margin: 0 0 4px; font-weight: 500; font-size: 19px; line-height: 1.2; letter-spacing: -.015em; }
+.course .who { font-size: 14px; color: var(--ink-3); }
+.course p { margin: 0; font-size: 15px; color: var(--ink-2); }
+
+/* ---------- боты ---------- */
+.apps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.app { padding: 26px; cursor: pointer; transition: transform .6s var(--spring); }
+.app:hover { transform: translateY(-4px); }
+.app.wide { grid-column: span 2; }
+.app .ic {
+  width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; margin-bottom: 20px;
+  font-weight: 500; font-size: 22px; color: #fff;
+  background: linear-gradient(135deg, var(--c1), var(--c2));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 10px 24px -10px color-mix(in oklab, var(--c1) 70%, transparent);
+}
+.app h3 { margin: 0 0 4px; font-weight: 500; font-size: 20px; line-height: 1.15; letter-spacing: -.02em; }
+.app .tag { font-size: 13.5px; color: var(--ink-3); margin-bottom: 12px; }
+.app p { margin: 0; font-size: 15px; color: var(--ink-2); }
+
+/* ---------- стоимость ---------- */
+.cost { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: start; }
+.cost h2 { margin: 0 0 20px; font-weight: 300; font-size: clamp(36px, 4.6vw, 60px); line-height: 1.02; letter-spacing: -.045em; }
+.cost p { margin: 0 0 16px; color: var(--ink-2); max-width: 44ch; }
+.cost .note { color: var(--ink); font-weight: 420; }
+.fac { margin: 0; padding: 10px; list-style: none; }
+.fac li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; align-items: center; padding: 18px 20px; }
+.fac li + li { box-shadow: inset 0 1px 0 var(--edge-2); }
+.fac b { font-weight: 500; font-size: 17px; letter-spacing: -.01em; }
+.fac span { grid-column: 1; font-size: 14.5px; color: var(--ink-2); }
+.fac i { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 5px; }
+.fac u { width: 10px; height: 10px; border-radius: 50%; background: var(--edge-2); box-shadow: inset 0 0 0 1px var(--edge-2); }
+.fac u.on { background: linear-gradient(135deg, var(--c1), var(--c2)); box-shadow: none; }
+
+/* ---------- бриф ---------- */
+.brief { padding: 52px; display: grid; grid-template-columns: 1fr 1.3fr; gap: 48px; align-items: start; }
+.brief h2 { margin: 0 0 18px; font-weight: 300; font-size: clamp(40px, 5.2vw, 72px); line-height: .98; letter-spacing: -.05em; }
+.brief p { margin: 0; color: var(--ink-2); max-width: 36ch; }
+.form { display: grid; gap: 18px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form label, .form legend { display: grid; gap: 8px; font-size: 14.5px; color: var(--ink-2); }
+.form fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
+.form input[type="text"], .form select, .form textarea {
+  width: 100%; font: inherit; font-size: 16px; color: var(--ink);
+  padding: 13px 16px; border: 0; border-radius: var(--r-sm);
+  background: var(--glass-strong);
+  box-shadow: inset 0 1px 0 var(--edge), inset 0 0 0 1px var(--edge-2);
+  transition: box-shadow .3s var(--ease);
+}
+.form textarea { min-height: 110px; resize: vertical; }
+.form input:focus, .form select:focus, .form textarea:focus { outline: none; box-shadow: inset 0 1px 0 var(--edge), inset 0 0 0 1.5px var(--c1); }
+.form ::placeholder { color: var(--ink-3); }
+.kinds { display: flex; flex-wrap: wrap; gap: 8px; }
+.kinds label { display: inline-flex; cursor: pointer; }
+.kinds input { position: absolute; opacity: 0; pointer-events: none; }
+.kinds span {
+  padding: 9px 15px; border-radius: 999px; font-size: 15px; color: var(--ink-2);
+  background: var(--glass-strong); box-shadow: inset 0 1px 0 var(--edge);
+  transition: color .3s, background .3s, transform .4s var(--spring);
+}
+.kinds label:hover span { transform: translateY(-1px); }
+.kinds input:checked + span { color: #fff; background: linear-gradient(135deg, color-mix(in oklab, var(--c1) 92%, #000), color-mix(in oklab, var(--c2) 85%, #000)); }
+.kinds input:focus-visible + span { outline: 2px solid var(--c1); outline-offset: 3px; }
+.brief-out {
+  display: none; margin: 0; padding: 18px 20px; border-radius: var(--r-sm); white-space: pre-wrap;
+  font: inherit; font-size: 15px; color: var(--ink);
+  background: var(--glass); box-shadow: inset 0 1px 0 var(--edge);
+}
+.brief-out.show { display: block; }
+.brief-msg { font-size: 14.5px; color: var(--ink-2); min-height: 1.4em; }
+
+footer { width: var(--wrap); margin: 0 auto; padding: 56px 0 90px; display: flex; justify-content: space-between; gap: 12px; color: var(--ink-3); font-size: 14px; }
 
 /* ---------- палитра (чтобы выбрать цвета) ---------- */
 .palette {
@@ -493,21 +587,33 @@ body.locked { overflow: hidden; }
 }
 .toast.show { transform: translate(-50%, 0); opacity: 1; }
 
+/* окно ролика: видео слева, текст справа */
+.sheet-work { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 8px 12px; align-items: start; }
+.sheet-work video { width: 100%; aspect-ratio: 9 / 16; border-radius: var(--r-md); background: #0d0c1a; display: block; }
+.sheet-cover.cover { height: 260px; aspect-ratio: auto; padding: 26px; }
+.sheet-cover.cover b { font-size: 84px; }
+.sheet-cover.cover span { font-size: 15px; max-width: 30ch; }
+.sheet-cover.app-cover { display: grid; place-items: center; color: #fff; font-weight: 250; font-size: 110px; letter-spacing: -.05em; }
+
 /* ---------- адаптив ---------- */
+@media (max-width: 1100px) {
+  .nav-links a { padding: 9px 11px; }
+}
 @media (max-width: 980px) {
   .nav-links { display: none; }
-  .works { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 190px; }
-  .work, .work.wide { grid-column: span 2; grid-row: span 2; }
-  .work.short { grid-column: span 1; grid-row: span 1; }
-  .shop { grid-template-columns: 1fr 1fr; }
-  .product.featured { grid-column: span 2; grid-row: auto; }
+  .reels { grid-template-columns: repeat(3, 1fr); }
+  .svc { grid-template-columns: 1fr 1fr; }
+  .books { grid-template-columns: 1fr 1fr; }
+  .apps { grid-template-columns: 1fr 1fr; }
+  .course { grid-template-columns: 80px minmax(0, 1fr); }
+  .course p { grid-column: 2; }
+  .cost { grid-template-columns: 1fr; gap: 28px; }
+  .brief { grid-template-columns: 1fr; gap: 32px; padding: 40px 28px; }
   .flow { flex-direction: column; }
-  .wire { flex-basis: 26px; width: 2px; height: auto; align-self: flex-start; margin-left: 34px; }
+  .wire { flex-basis: 22px; width: 2px; height: auto; align-self: flex-start; margin-left: 30px; }
   .wire::after { background: linear-gradient(180deg, transparent, var(--c1), var(--c2), transparent); transform: translateY(-100%); }
   .wire.lit::after { animation-name: current-v; }
-  .contact { grid-template-columns: 1fr; padding: 44px 28px; }
 }
-@keyframes current-v { to { transform: translateY(100%); } }
 @media (max-width: 640px) {
   body { font-size: 16px; }
   .nav { padding-left: 18px; }
@@ -516,16 +622,34 @@ body.locked { overflow: hidden; }
   .word { font-size: 68vw; }
   .hero-card { margin-top: -10vw; padding: 28px 24px; }
   .scroll-hint { display: none; }
-  .shop { grid-template-columns: 1fr; }
-  .product.featured { grid-column: auto; }
-  .flow-wrap { padding: 22px; }
+  .block { padding-top: 88px; }
+  .reels { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .reel { border-radius: 24px; }
+  .reel.big { grid-row: auto; aspect-ratio: 4 / 5; }
+  .reel-info { left: 6px; right: 6px; bottom: 6px; padding: 10px 12px; border-radius: 18px; }
+  .reel-info b { font-size: 14.5px; }
+  .reel-info small { font-size: 12px; }
+  .reel:not(.big) .play { display: none; }
+  .svc { grid-template-columns: 1fr; padding: 6px; }
+  .svc div { padding: 18px 20px; }
+  .books, .apps { grid-template-columns: 1fr; }
+  .book.wide, .app.wide { grid-column: auto; }
+  .course { grid-template-columns: 64px minmax(0, 1fr); padding: 18px 14px; gap: 6px 16px; }
+  .course .num { font-size: 32px; }
+  .fac li { padding: 16px 12px; }
+  .brief { padding: 30px 20px; }
+  .two { grid-template-columns: 1fr; }
+  .flow-wrap { padding: 18px; }
+  .palette span { display: none; }
+  footer { flex-direction: column; gap: 6px; }
   .sheet { top: auto; bottom: 0; width: 100%; max-height: 92vh; border-radius: 28px 28px 0 0; transform: translate(-50%, 100%); padding: 12px 12px 40px; }
   .sheet.open { transform: translate(-50%, 0); }
   .sheet-cover { height: 210px; }
+  .sheet-cover.cover { height: 220px; }
+  .sheet-work { grid-template-columns: 1fr; }
+  .sheet-work video { max-height: 62vh; width: auto; max-width: 100%; margin: 0 auto; }
   .sheet-body { padding: 24px 10px 0; }
   .sheet-nav { margin: 32px 10px 0; }
-  .palette span { display: none; }
-  footer { flex-direction: column; gap: 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
@@ -540,13 +664,14 @@ body.locked { overflow: hidden; }
 <div class="grain" aria-hidden="true"></div>
 
 <nav class="nav glass" aria-label="Главное меню">
-  <a href="#top" class="logo">elvy<span>.com</span></a>
+  <a href="#top" class="logo"><span>by</span> elvy</a>
   <div class="nav-links">
     <span class="nav-pill" aria-hidden="true"></span>
     <a href="#works">Работы</a>
-    <a href="#process">Как я работаю</a>
-    <a href="#shop">Магазин</a>
-    <a href="#contact">Связаться</a>
+    <a href="#books">Книги</a>
+    <a href="#courses">Курсы</a>
+    <a href="#apps">Боты</a>
+    <a href="#cost">Стоимость</a>
   </div>
   <div class="nav-tools">
     <button class="icon-btn" id="theme" aria-label="Переключить светлую и тёмную тему">
@@ -556,7 +681,7 @@ body.locked { overflow: hidden; }
         <g class="rays"><path d="M12 1.5v2.2M12 20.3v2.2M1.5 12h2.2M20.3 12h2.2M4.6 4.6l1.5 1.5M17.9 17.9l1.5 1.5M4.6 19.4l1.5-1.5M17.9 6.1l1.5-1.5"/></g>
       </svg>
     </button>
-    <a href="#shop" class="btn btn-solid">В магазин</a>
+    <a href="#brief" class="btn btn-solid">Обсудить проект</a>
   </div>
 </nav>
 
@@ -565,134 +690,140 @@ body.locked { overflow: hidden; }
   <header class="hero">
     <p class="word" aria-label="elvy"><span>e</span><span>l</span><span>v</span><span>y</span></p>
     <div class="hero-card glass">
-      <h1>Снимаю кино без камеры</h1>
-      <p>ИИ-видео, моушн и инструменты, на которых я их делаю. Посмотрите работы и заберите себе готовые наборы.</p>
+      <h1>Снимаю кино, рекламу и мультфильмы словами</h1>
+      <p>Делаю видео нейросетями: рекламу брендов, кино-сцены, мультсериалы и моушн. Без съёмочной группы, актёров и локаций. Ещё пишу книги о кино, делаю курсы и Telegram-ботов.</p>
       <div class="actions">
         <a href="#works" class="btn btn-solid">Смотреть работы
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <a href="#shop" class="btn">Открыть магазин</a>
+        <a href="#brief" class="btn">Обсудить проект</a>
       </div>
     </div>
     <span class="scroll-hint" aria-hidden="true"></span>
   </header>
 
-  <!-- РАБОТЫ: замените постеры на свои превью или видео -->
   <section class="block" id="works">
     <div class="head reveal">
       <h2>Работы</h2>
-      <p>Рилсы, серии и рекламные ролики. Всё снято без камеры: от сценария до звука.</p>
+      <p>Нажмите на ролик, чтобы посмотреть его со звуком.</p>
     </div>
-    <div class="works">
-      <article class="work wide glass" data-open="w/publoria" tabindex="0" role="button">
-        <div class="poster p1"></div>
-        <div class="work-info"><div><b>Публория</b><small>Серия рилсов для Publora</small></div><span class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg></span></div>
-      </article>
-      <article class="work tall glass" data-open="w/two-cats" tabindex="0" role="button">
-        <div class="poster p2"></div>
-        <div class="work-info"><div><b>Два кота</b><small>Мультсериал</small></div><span class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg></span></div>
-      </article>
-      <article class="work glass" data-open="w/night-city" tabindex="0" role="button">
-        <div class="poster p3"></div>
-        <div class="work-info"><div><b>Ночной город</b><small>Кино-ролик</small></div><span class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg></span></div>
-      </article>
-      <article class="work glass" data-open="w/lookbook" tabindex="0" role="button">
-        <div class="poster p4"></div>
-        <div class="work-info"><div><b>Лукбук</b><small>Fashion, ИИ-модели</small></div><span class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg></span></div>
-      </article>
-      <article class="work short glass" data-open="w/motion-intros" tabindex="0" role="button" style="grid-column: span 2">
-        <div class="poster p5"></div>
-        <div class="work-info"><div><b>Моушн-заставки</b><small>Код, без After Effects</small></div><span class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg></span></div>
-      </article>
+    <div class="chips" id="rooms" role="group" aria-label="Разделы работ"></div>
+    <div class="reels" id="reels"></div>
+  </section>
+
+  <section class="block" id="books">
+    <div class="head reveal">
+      <h2>Книги</h2>
+      <p>Разбираю лучшее кино и рекламу на приёмы и перевожу их на язык, который понимают нейросети.</p>
+    </div>
+    <div class="books" id="shelf"></div>
+  </section>
+
+  <section class="block" id="courses">
+    <div class="head reveal">
+      <h2>Курсы</h2>
+      <p>Учу делать видео, ботов и сайты нейросетями, словами, без кода. Курсы готовятся к запуску.</p>
+    </div>
+    <div class="courses glass" id="course-list"></div>
+  </section>
+
+  <section class="block" id="apps">
+    <div class="head reveal">
+      <h2>Боты и приложения</h2>
+      <p>Telegram-боты и мини-приложения, которые я собрала с ИИ для себя, своих проектов и под конкретные задачи.</p>
+    </div>
+    <div class="apps" id="app-list"></div>
+  </section>
+
+  <section class="block" id="services">
+    <div class="head reveal">
+      <h2>Что я делаю</h2>
+      <p>Всё под вертикальные Reels, TikTok и Shorts, а при необходимости в горизонтальном формате для сайта и рекламы.</p>
+    </div>
+    <div class="svc glass">
+      <div><h3>Реклама и бренды</h3><p>Ролики о продукте, имиджевые сцены, вирусные рилсы для запуска и рекламных кампаний.</p></div>
+      <div><h3>Кино-сцены и мини-драмы</h3><p>Сюжетные ролики с героями, светом и операторской работой как в кино. Буктрейлеры, клипы, тизеры.</p></div>
+      <div><h3>Мультсериалы и персонажи</h3><p>3D- и бумажные персонажи, которые живут из серии в серию. Маскоты брендов.</p></div>
+      <div><h3>Моушн-дизайн</h3><p>Анимация интерфейсов, кинетическая типографика, ролики о сервисах и приложениях.</p></div>
+      <div><h3>Боты и мини-приложения</h3><p>Telegram-боты и приложения внутри Telegram: запись, заявки, каталоги, помощники на ИИ.</p></div>
+      <div><h3>Обучение</h3><p>Курсы и разборы: как делать видео, ботов и сайты нейросетями без кода.</p></div>
     </div>
   </section>
 
-  <!-- КАК Я РАБОТАЮ: настоящая последовательность, поэтому с номерами -->
+  <!-- настоящая последовательность, поэтому с номерами -->
   <section class="block" id="process">
     <div class="head reveal">
       <h2>Как я работаю</h2>
-      <p>Каждый ролик проходит один и тот же путь. Поэтому результат предсказуем, а сроки честные.</p>
+      <p>Каждый ролик проходит один и тот же путь, от брифа до сдачи.</p>
     </div>
     <div class="flow-wrap glass">
       <div class="flow" id="flow">
-        <div class="node"><span class="n">1</span><b>Идея</b><p>Находим, за что ролик досмотрят и перешлют.</p></div>
+        <div class="node"><span class="n">1</span><b>Бриф</b><p>Разбираемся, что за продукт, где выйдет ролик и что зритель должен почувствовать.</p></div>
         <span class="wire"></span>
-        <div class="node"><span class="n">2</span><b>Сценарий</b><p>Хук в первую секунду, сюжет, финал.</p></div>
+        <div class="node"><span class="n">2</span><b>Сценарий</b><p>Пишу историю и хук на первые секунды.</p></div>
         <span class="wire"></span>
-        <div class="node"><span class="n">3</span><b>Кадры</b><p>Герой, свет и камера одни и те же во всех сценах.</p></div>
+        <div class="node"><span class="n">3</span><b>Раскадровка</b><p>Показываю каждый кадр картинкой до генерации видео.</p></div>
         <span class="wire"></span>
-        <div class="node"><span class="n">4</span><b>Видео</b><p>Генерация с выбором лучшего дубля.</p></div>
+        <div class="node"><span class="n">4</span><b>Генерация</b><p>Снимаю сцены в нейросетях, подбираю лучшие дубли.</p></div>
         <span class="wire"></span>
-        <div class="node"><span class="n">5</span><b>Звук и монтаж</b><p>Ритм, звук, титры. Готово к публикации.</p></div>
+        <div class="node"><span class="n">5</span><b>Звук и монтаж</b><p>Музыка, шумы, голос, титры, цвет.</p></div>
+        <span class="wire"></span>
+        <div class="node"><span class="n">6</span><b>Сдача</b><p>Готовый ролик под нужные площадки и круг правок.</p></div>
       </div>
-      <p class="flow-note">Обычно от брифа до готового ролика 3–7 дней.</p>
     </div>
   </section>
 
-  <!-- МАГАЗИН: названия и цены — заглушки, замените на свои -->
-  <section class="block" id="shop">
-    <div class="head reveal">
-      <h2>Магазин</h2>
-      <p>То, чем я пользуюсь сама каждый день. Покупаете один раз, обновления бесплатно.</p>
-    </div>
-    <div class="shop">
-      <article class="product featured glass" data-open="p/kino" tabindex="0" role="button">
-        <div class="cover p1"></div>
-        <div class="ptype">Набор промтов</div>
-        <h3>Кино в словах</h3>
-        <p>Промты, которые дают кадр как в кино, а не как у нейросети.</p>
-        <ul>
-          <li>200+ промтов под свет, оптику и камеру</li>
-          <li>Живые люди без пластиковой кожи</li>
-          <li>Для Higgsfield, Kling, Veo, Seedance</li>
-        </ul>
-        <div class="buy"><span class="price">4 900 ₽<s>7 900 ₽</s></span><a href="#p/kino" class="btn btn-solid">Подробнее</a></div>
-      </article>
-      <article class="product glass" data-open="p/engine" tabindex="0" role="button">
-        <div class="ptype">Скилл для Claude</div>
-        <h3>Движок ELVY</h3>
-        <p>Ведёт ролик от идеи до выдачи. Помнит героя, считает бюджет.</p>
-        <div class="buy"><span class="price">9 900 ₽</span><a href="#p/engine" class="btn">Подробнее</a></div>
-      </article>
-      <article class="product glass" data-open="p/motion" tabindex="0" role="button">
-        <div class="ptype">Шаблоны</div>
-        <h3>Моушн-заставки кодом</h3>
-        <p>Хуки, переходы и титры для рилс. Меняете текст и цвет, рендерите.</p>
-        <div class="buy"><span class="price">2 900 ₽</span><a href="#p/motion" class="btn">Подробнее</a></div>
-      </article>
-      <article class="product glass" data-open="p/review" tabindex="0" role="button">
-        <div class="ptype">Созвон, 60 минут</div>
-        <h3>Разбор вашего ролика</h3>
-        <p>Смотрим ваш рилс или идею и чиним то, что мешает ему залететь.</p>
-        <div class="buy"><span class="price">6 000 ₽</span><a href="#p/review" class="btn">Подробнее</a></div>
-      </article>
-      <article class="product glass" data-open="p/brand" tabindex="0" role="button">
-        <div class="ptype">Под ключ</div>
-        <h3>Ролик для бренда</h3>
-        <p>Реклама, серия рилсов или мультфильм. Цена после брифа.</p>
-        <div class="buy"><span class="price">от 40 000 ₽</span><a href="#p/brand" class="btn">Подробнее</a></div>
-      </article>
+  <section class="block" id="cost">
+    <div class="cost">
+      <div class="reveal">
+        <h2>От чего зависит стоимость</h2>
+        <p>У генеративного видео нет фиксированного прайса: каждый кадр нейросеть делает в нескольких дублях, и их число зависит от сложности сцены. Поэтому я считаю каждый проект после брифа.</p>
+        <p class="note">Неудачные дубли за мой счёт. Вы платите за готовый ролик, а не за попытки нейросети.</p>
+      </div>
+      <ul class="fac glass" id="fac"></ul>
     </div>
   </section>
 
-  <section class="block" id="contact">
-    <div class="contact glass reveal">
+  <section class="block" id="brief">
+    <div class="brief glass">
       <div>
-        <h2>Напишите мне</h2>
-        <p>Расскажите, что хотите снять. Отвечу в течение дня.</p>
+        <h2>Обсудить проект</h2>
+        <p>Ответьте на несколько вопросов. Из ответов соберётся бриф: скопируйте его и пришлите мне в личные сообщения. В ответ придёт идея и расчёт.</p>
       </div>
-      <div class="links">
-        <a href="#" class="btn btn-solid">Telegram <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a href="#" class="btn">Instagram <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a href="#" class="btn">Почта <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
+      <form class="form" id="f">
+        <div class="two">
+          <label for="f-name">Как к вам обращаться<input type="text" id="f-name" name="name" autocomplete="name"></label>
+          <label for="f-brand">Бренд или продукт<input type="text" id="f-brand" name="brand"></label>
+        </div>
+        <fieldset>
+          <legend>Что нужно</legend>
+          <div class="kinds" id="f-kind"></div>
+        </fieldset>
+        <div class="two">
+          <label for="f-where">Где выйдет ролик
+            <select id="f-where"><option>Reels, TikTok, Shorts</option><option>Реклама в соцсетях</option><option>Сайт или презентация</option><option>Пока не знаю</option></select>
+          </label>
+          <label for="f-when">Когда нужен
+            <select id="f-when"><option>В течение месяца</option><option>За 1–2 недели</option><option>Срочно, за несколько дней</option><option>Сроки гибкие</option></select>
+          </label>
+        </div>
+        <label for="f-idea">Идея своими словами
+          <textarea id="f-idea" placeholder="Например: ролик к запуску новой коллекции, героиня идёт по ночному городу"></textarea>
+        </label>
+        <div class="actions">
+          <button class="btn btn-solid" type="submit">Собрать бриф</button>
+          <button class="btn" type="button" id="f-copy" hidden>Скопировать бриф</button>
+        </div>
+        <pre class="brief-out" id="f-out" aria-live="polite"></pre>
+        <div class="brief-msg" id="f-msg" role="status"></div>
+      </form>
     </div>
   </section>
 </main>
 
 <footer>
-  <span>© 2026 elvy</span>
-  <span>Сделано без камеры</span>
+  <span>© 2026 by elvy</span>
+  <span>ИИ-видео, книги, курсы и боты</span>
 </footer>
 
 <div class="scrim" id="scrim"></div>
@@ -702,7 +833,6 @@ body.locked { overflow: hidden; }
   </button>
   <div id="sheet-content"></div>
 </div>
-<div class="toast glass" id="toast" role="status" aria-live="polite"></div>
 
 <div class="palette glass" role="group" aria-label="Цвет сайта">
   <span id="palette-name">Рассвет</span>
@@ -710,6 +840,111 @@ body.locked { overflow: hidden; }
   <button class="swatch" data-p="lagoon" aria-label="Лагуна: бирюза, синий, лайм"></button>
   <button class="swatch" data-p="ember" aria-label="Закат: коралл, малина, золото"></button>
 </div>
+
+<script>
+/* ---------- содержание сайта ----------
+   Всё, что показано на странице, лежит в этих списках. Чтобы поменять текст,
+   добавить ролик или книгу, правьте их здесь. Ролики и обложки лежат в папке v/. */
+const ROOMS = { kino: 'Кино и сцены', ads: 'Реклама и бренды', toon: 'Мультфильмы', motion: 'Моушн-дизайн' };
+const WORKS = [
+  { id: 'oblaka', room: 'ads', t: 'Падение в облаках', kind: 'Реклама', brand: 'Publora', len: '11 с', big: true, d: 'Трюк без каскадёров: свободное падение над облаками вместе с маскотами соцсетей, стеклянный небоскрёб и парашют с логотипом.' },
+  { id: 'pobeg', room: 'kino', t: 'Побег из замка', kind: 'Кино-сцена', len: '11 с', d: 'Ночная сцена по книге: факелы на скале, прыжок со стены в море, побег из-под воды.' },
+  { id: 'court', room: 'toon', t: 'Суд над Ctrl+V', kind: '3D-мультсериал', brand: 'Publora', len: '27 с', d: 'Серия мультфильма с персонажами бренда: пушистые судьи и подсудимая клавиша Ctrl+V.' },
+  { id: 'realtors', room: 'ads', t: 'Риелтор', kind: 'Реклама с людьми', len: '16 с', d: 'Мини-история с реалистичным героем: «пять дней назад» он попросил Claude опубликовать пост, а теперь продаёт дома.' },
+  { id: 'threads', room: 'motion', t: 'Лимиты соцсетей', kind: 'Моушн', brand: 'Publora', len: '19 с', d: 'Как сервис сам режет длинный пост под лимиты Threads, X и LinkedIn. Анимация интерфейса и типографика.' },
+  { id: 'pricing', room: 'motion', t: 'Цена за канал', kind: 'Моушн', brand: 'Publora', len: '31 с', d: 'Объясняющий ролик о тарифе: живой калькулятор, курсор и график цены.' },
+  { id: 'octopus', room: 'motion', t: 'Восемь рук', kind: 'Моушн', brand: 'Publora', len: '30 с', d: 'Пиксельный осьминог держит восемь соцсетей, а пост пишется один раз.' },
+  { id: 'club', room: 'motion', t: 'Samui Club', kind: 'Моушн', brand: 'Промо приложения', len: '22 с', d: 'Промо Telegram-бота-путеводителя по Самуи: поиск по острову на экране телефона.' },
+  { id: 'diary', room: 'motion', t: 'Дневник ИИ', kind: 'Моушн', brand: 'Рубрика блога', len: '13 с', d: 'Короткая рубрика для своего блога: светящиеся линии и кинетический текст.' }
+];
+const BOOKS = [
+  { t: 'Лучшая игра в кино', k: 'Библиотека актёрской игры', n: '237', u: 'актёрских работ, 1928–2025', pg: 269, d: 'Что актёр делает лицом, телом и голосом, как он попал на роль и за что ему дали «Оскар» или почему не дали.' },
+  { t: 'Лучшая картинка в кино', k: 'Библиотека кино-луков', n: '277', u: 'фильмов и сериалов', pg: 292, d: 'Работы, за картинку которых давали «Оскар», ASC, BAFTA, «Золотую лягушку» и «Эмми»: свет, цвет, камера, плёнка.' },
+  { t: 'Лучшая реклама', k: 'Книга-база для генерации', n: '124', u: 'ролика-победителя, 1964–2026', pg: 183, draft: true, d: 'Как устроены ролики Cannes Lions, D&AD, Clio и British Arrows и что из них взять для ролика в нейросети.' },
+  { t: 'Мир кадра', k: 'Книга-база для генерации', n: '162', u: 'работы художников, гримёров и костюмеров', pg: 221, draft: true, d: 'Декорации, костюм, грим и причёски: за что награждают и какими словами это просить у нейросети.' },
+  { t: 'Приёмы', k: 'Книга-база для генерации', n: '108', u: 'приёмов камеры, света и цвета', pg: 179, draft: true, d: 'Движение камеры, свет, цвет и плёнка: что чувствует зритель и какими словами это написать в промте.' },
+  { t: 'Кино из слов', k: 'Учебник', n: '365', u: 'страниц', pg: 365, draft: true, wide: true, d: 'Учебник по ИИ-кино: внимание зрителя, хуки, кадр, актёр, мимика, персонаж, красота кадра.' },
+  { t: 'Гайды по нейросетям', k: 'Серия для новичков', n: '4', u: 'гайда: Kling, Midjourney, Runway, Seedance', pg: 43, d: 'Как устроен каждый сервис, что в нём нажимать и какие модели выбирать. По-русски, для тех, кто не знает английского.' }
+];
+const COURSES = [
+  { t: 'AI-режиссёр: снимай кино нейросетями', l: 0, w: 'Блогерам, креаторам, предпринимателям', d: 'Как делать видео уровня кино без камеры, актёров и локаций: от идеи и сценария до готового ролика.' },
+  { t: 'Курс-игра «Аватар»', l: 12, u: 'уровней', w: 'Тем, кому нужна своя ИИ-героиня', d: 'Постоянная ИИ-героиня для ваших роликов: лицо, кожа, голос, речь, серия. С картой уровней, опытом, проверками и трофеями.' },
+  { t: 'Моушн-дизайн в Claude', l: 8, w: 'Тем, кто ведёт соцсети', d: 'Свой первый ролик для Reels: идея, хук, раскадровка, движение, звук и публикация. Есть Telegram-приложение курса с уроками и домашками.' },
+  { t: 'Мультик про твоего ребёнка', l: 7, w: 'Мамам и папам', d: 'Мультик на 15 секунд про своего малыша: нейросеть рисует, оживляет и озвучивает, ты присылаешь фото. Есть версия в русском сервисе с оплатой в рублях.' },
+  { t: 'Вайб-кодинг с нуля', l: 11, w: 'Владельцам своего дела', d: 'Свой сайт-сервис словами: страница дела, заявки в Google Таблицу, ИИ-помощник, своя ссылка в интернете.' },
+  { t: 'Вайб-кодинг для детей', l: 7, w: 'Детям 8–14 лет', d: 'Ребёнок делает свою настоящую игру: объясняет словами, а ИИ собирает программу.' },
+  { t: 'Свой бот в Telegram', l: 6, w: 'Мастерам и небольшому бизнесу', d: 'Бот отвечает клиентам кнопками, принимает заявки и работает в облаке круглые сутки.' },
+  { t: 'Свой ИИ-ассистент', l: 6, w: 'Тем, кто устал отвечать в личке', d: 'Ассистент в Telegram отвечает клиентам твоим тоном, знает твои цены и сам записывает на свободные даты.' },
+  { t: 'Своё приложение в Telegram', l: 6, w: 'Тем, кто продаёт', d: 'Мини-приложение внутри бота: витрина, корзина, заказ, кабинет владельца и тестовая оплата.' },
+  { t: 'Фишки для твоего бота', l: 6, w: 'Бонус к любому курсу про ботов', d: 'По одной штуке из настоящих проектов за вечер: голосовые сообщения, распознавание фото, напоминания по времени.' }
+];
+const APPS = [
+  { t: 'Welcome to Samui Club', g: 'Telegram-бот и мини-приложение', wide: true, d: 'Путеводитель по Самуи: поиск по острову обычными словами, места на карте, афиша и отзывы. Ролик о нём есть в разделе «Работы».' },
+  { t: 'Welcome to Phuket Club', g: 'Telegram-бот и мини-приложение', d: 'Такой же путеводитель для Пхукета: отдельная база мест, свои районы и свой бот.' },
+  { t: 'Окна', g: 'Telegram-бот для мастеров', d: 'Заполняет освободившееся время: клиент отменил запись, мастер в два нажатия рассылает окно подписчикам, первый нажавший «Беру» забирает время.' },
+  { t: '3D-печать из слов', g: 'Telegram-бот', d: 'Пишешь идею словами, ИИ придумывает и строит 3D-модель и присылает готовый файл для печати на принтере BambuLab.' },
+  { t: 'Счёт в QR-код', g: 'Telegram-бот для бухгалтера', d: 'Пересылаешь счёт или договор, бот находит реквизиты, проверяет банк и присылает QR-код для оплаты по СБП.' },
+  { t: 'Договоры', g: 'Telegram-бот', d: 'Ведёт договоры в рабочем чате: карточка договора, версии, стадии согласования, сводка и ответы ИИ по тексту.' },
+  { t: 'Бот-секретарь', g: 'Telegram-бот', d: 'Сидит в рабочих чатах, а в конце дня присылает руководителю короткую сводку по каждому чату.' }
+];
+const FACTORS = [
+  ['Длина и число сцен', 'Ролик на 10 секунд и история на минуту — разный объём работы.', 3],
+  ['Живые люди и крупные планы', 'Лица, эмоции и руки требуют больше всего дублей.', 4],
+  ['Персонажи из серии в серию', 'Один и тот же герой или маскот в каждом кадре.', 3],
+  ['Речь и липсинк', 'Голос, озвучка и совпадение губ с текстом.', 3],
+  ['Звук и музыка', 'Шумы, музыка, сведение под площадку.', 2],
+  ['Сроки и круги правок', 'Срочные проекты и много правок увеличивают объём.', 2]
+];
+const KINDS = ['Реклама', 'Кино-сцена', 'Мультфильм', 'Моушн', 'Серия роликов', 'Бот или приложение'];
+
+/* ---------- отрисовка разделов ---------- */
+const esc = (t) => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $ = (id) => document.getElementById(id);
+const playIcon = '<span class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg></span>';
+const coverOf = (i) => 'p' + (i % 5 + 1);
+const initial = (t) => t.replace(/^Welcome to /, '').trim()[0];
+const lessons = (c) => c.l ? c.l + ' ' + (c.u || 'уроков') : 'Скоро';
+
+const counts = { all: WORKS.length };
+WORKS.forEach(w => { counts[w.room] = (counts[w.room] || 0) + 1; });
+$('rooms').innerHTML = [['all', 'Все'], ...Object.entries(ROOMS)].map(([k, v], i) =>
+  `<button class="chip" type="button" data-room="${k}" aria-pressed="${i === 0}">${esc(v)}<small>${counts[k] || 0}</small></button>`).join('');
+
+$('reels').innerHTML = WORKS.map(w => `
+  <article class="reel${w.big ? ' big' : ''}" data-open="w/${w.id}" data-room="${w.room}" tabindex="0" role="button" aria-label="${esc(w.t)}: смотреть ролик">
+    <img src="v/${w.id}.jpg" alt="" loading="lazy">
+    <video muted loop playsinline preload="none" data-src="v/${w.id}.mp4" aria-hidden="true"></video>
+    <div class="reel-info"><div><b>${esc(w.t)}</b><small>${esc(w.kind)}, ${esc(w.len)}</small></div>${playIcon}</div>
+  </article>`).join('');
+
+$('shelf').innerHTML = BOOKS.map((b, i) => `
+  <article class="book glass${b.wide ? ' wide' : ''}" data-open="b/${i}" tabindex="0" role="button">
+    <div class="cover ${coverOf(i)}"><small>${esc(b.k)}</small><div><b>${esc(b.n)}</b><span>${esc(b.u)}</span></div></div>
+    <h3>${esc(b.t)}</h3>
+    <p>${esc(b.d)}</p>
+    <div class="meta">${b.pg} стр.${b.draft ? '<span class="badge">в работе</span>' : ''}</div>
+  </article>`).join('');
+
+$('course-list').innerHTML = COURSES.map((c, i) => `
+  <article class="course" data-open="c/${i}" tabindex="0" role="button">
+    <div class="num">${c.l || '—'}<span>${c.l ? (c.u || 'уроков') : 'скоро'}</span></div>
+    <div><h3>${esc(c.t)}</h3><div class="who">${esc(c.w)}</div></div>
+    <p>${esc(c.d)}</p>
+  </article>`).join('');
+
+$('app-list').innerHTML = APPS.map((a, i) => `
+  <article class="app glass${a.wide ? ' wide' : ''}" data-open="a/${i}" tabindex="0" role="button">
+    <div class="ic">${esc(initial(a.t))}</div>
+    <h3>${esc(a.t)}</h3>
+    <div class="tag">${esc(a.g)}</div>
+    <p>${esc(a.d)}</p>
+  </article>`).join('');
+
+$('fac').innerHTML = FACTORS.map(([b, s, n]) =>
+  `<li><b>${esc(b)}</b><span>${esc(s)}</span><i role="img" aria-label="Влияние на цену: ${n} из 4">${[1, 2, 3, 4].map(k => `<u class="${k <= n ? 'on' : ''}"></u>`).join('')}</i></li>`).join('');
+
+$('f-kind').innerHTML = KINDS.map(k => `<label><input type="checkbox" value="${esc(k)}"><span>${esc(k)}</span></label>`).join('');
+</script>
 
 <script>
 const root = document.documentElement;
@@ -755,12 +990,12 @@ setInterval(() => {
 }, 60000);
 
 /* блик на стекле за курсором */
-document.querySelectorAll('.glass').forEach(el => {
-  el.addEventListener('pointermove', (e) => {
-    const r = el.getBoundingClientRect();
-    el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-    el.style.setProperty('--my', (e.clientY - r.top) + 'px');
-  });
+document.addEventListener('pointermove', (e) => {
+  const el = e.target.closest && e.target.closest('.glass');
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+  el.style.setProperty('--my', (e.clientY - r.top) + 'px');
 });
 
 /* капля в меню перетекает под ссылку */
@@ -800,135 +1035,119 @@ new IntersectionObserver((entries, obs) => {
   [...flow.children].forEach((el, i) => setTimeout(() => el.classList.add('lit'), reduce ? 0 : i * 260));
 }, { threshold: .4 }).observe(flow);
 
-/* ---------- страницы работ и товаров ----------
-   Тексты ниже — черновик. Меняйте прямо здесь: заголовок, описание, списки, цену. */
-const items = {
-  'w/publoria': {
-    kind: 'Серия рилсов для Publora', title: 'Публория', poster: 'p1',
-    lead: 'Бумажный город, где живёт птица Пора и помогает авторам публиковать посты во все сети сразу.',
-    facts: [['Формат', 'Рилсы 9:16'], ['Длина', '15–30 секунд'], ['Сделано', 'Higgsfield и код']],
-    sections: [
-      ['Задача', 'Объяснить сервис автопостинга так, чтобы ролик хотелось переслать, а не пролистать.'],
-      ['Что сделали', ['Придумали бумажный мир со своими законами', 'Собрали героиню, которая выглядит одинаково во всех сериях', 'Сняли серию эпизодов с общим сюжетом']]
-    ]
-  },
-  'w/two-cats': {
-    kind: 'Мультсериал', title: 'Два кота', poster: 'p2',
-    lead: 'Короткие эпизоды про двух котов, которые разбираются с соцсетями лучше людей.',
-    facts: [['Формат', 'Рилсы 9:16'], ['Эпизоды', 'Серия'], ['Сделано', '3D и голоса']],
-    sections: [['Идея', 'Каждый эпизод — одна боль SMM-щика и неожиданная развязка.'], ['Что сделали', ['Сценарии с хуком в первую секунду', 'Два узнаваемых героя', 'Озвучка и звук']]]
-  },
-  'w/night-city': {
-    kind: 'Кино-ролик', title: 'Ночной город', poster: 'p3',
-    lead: 'Атмосферный ролик в духе ночного кино: неон, дождь, долгие проезды камеры.',
-    facts: [['Формат', '16:9'], ['Длина', 'до 1 минуты'], ['Сделано', 'ИИ-видео']],
-    sections: [['Что внутри', ['Свет и оптика как в кино', 'Один герой во всех кадрах', 'Монтаж под музыку']]]
-  },
-  'w/lookbook': {
-    kind: 'Fashion', title: 'Лукбук', poster: 'p4',
-    lead: 'Съёмка одежды на ИИ-моделях без студии, фотографа и моделей.',
-    facts: [['Формат', 'Фото и видео'], ['Кадров', 'Серия'], ['Сделано', 'ИИ-модели']],
-    sections: [['Что сделали', ['Живая кожа без пластика', 'Одна модель во всех образах', 'Короткие видео для рилс']]]
-  },
-  'w/motion-intros': {
-    kind: 'Моушн', title: 'Моушн-заставки', poster: 'p5',
-    lead: 'Заставки, титры и переходы, написанные кодом. Без After Effects.',
-    facts: [['Формат', 'MP4 9:16'], ['Длина', '3–10 секунд'], ['Сделано', 'Код и звук']],
-    sections: [['Что внутри', ['Кинетическая типографика', 'Анимация интерфейсов', 'Звук на каждое движение']]]
-  },
+/* ---------- фильтр работ ---------- */
+const reels = $('reels');
+$('rooms').addEventListener('click', (e) => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  document.querySelectorAll('#rooms .chip').forEach(x => x.setAttribute('aria-pressed', x === b));
+  const r = b.dataset.room;
+  reels.querySelectorAll('.reel').forEach(c => {
+    c.hidden = !(r === 'all' || c.dataset.room === r);
+    c.classList.toggle('big', r === 'all' && c.dataset.open === 'w/' + WORKS.find(w => w.big).id);
+  });
+});
 
-  'p/kino': {
-    kind: 'Набор промтов', title: 'Кино в словах', poster: 'p1', price: '4 900 ₽', old: '7 900 ₽', buy: 'Купить',
-    lead: 'Промты, которые дают кадр как в кино, а не как у нейросети.',
-    facts: [['Промтов', '200+'], ['Формат', 'Notion и PDF'], ['Обновления', 'Бесплатно']],
-    sections: [
-      ['Что внутри', ['Свет: от утреннего окна до неона', 'Оптика и камера: объективы, проезды, ракурсы', 'Люди: живая кожа, эмоции без переигрывания', 'Жанры: драма, реклама, fashion, мультфильм']],
-      ['Для каких сервисов', 'Higgsfield, Kling, Veo, Seedance, Midjourney и другие.'],
-      ['Кому подойдёт', 'Тем, кто уже генерирует, но картинка выходит «нейросетевой».']
-    ]
-  },
-  'p/engine': {
-    kind: 'Скилл для Claude', title: 'Движок ELVY', poster: 'p3', price: '9 900 ₽', buy: 'Купить',
-    lead: 'Ведёт ролик от идеи до готового видео. Помнит героя, считает бюджет и не даёт пропустить шаг.',
-    facts: [['Этапов', '15'], ['Работает в', 'Claude'], ['Обновления', 'Бесплатно']],
-    sections: [
-      ['Что умеет', ['Проводит ролик по 15 этапам: от замысла до выдачи', 'Сам подтягивает нужные знания: свет, камеру, хуки, звук', 'Хранит состояние проекта, можно вернуться через неделю', 'Считает бюджет генераций и число дублей', 'Трижды проверяет ролик перед выдачей']],
-      ['Что вы получаете', ['Скилл для Claude', 'Базу знаний движка', 'Инструкцию по установке на 10 минут']],
-      ['Что нужно', 'Подписка Claude и аккаунт в сервисе генерации видео.']
-    ]
-  },
-  'p/motion': {
-    kind: 'Шаблоны', title: 'Моушн-заставки кодом', poster: 'p5', price: '2 900 ₽', buy: 'Купить',
-    lead: 'Хуки, переходы и титры для рилс. Меняете текст и цвет, рендерите в MP4.',
-    facts: [['Шаблонов', '30+'], ['Формат', '1080×1920'], ['Нужно', 'Только браузер']],
-    sections: [['Что внутри', ['Хуки на первые 3 секунды', 'Переходы между сценами', 'Титры и подписи', 'Звуки к каждой анимации']]]
-  },
-  'p/review': {
-    kind: 'Созвон, 60 минут', title: 'Разбор вашего ролика', poster: 'p2', price: '6 000 ₽', buy: 'Записаться',
-    lead: 'Смотрим ваш рилс или идею и чиним то, что мешает ему залететь.',
-    facts: [['Длина', '60 минут'], ['Где', 'Zoom или Telegram'], ['Запись', 'Остаётся у вас']],
-    sections: [['Как проходит', ['Вы присылаете ролик или идею заранее', 'На созвоне разбираем хук, сюжет, кадр и звук', 'После созвона — список правок письмом']]]
-  },
-  'p/brand': {
-    kind: 'Под ключ', title: 'Ролик для бренда', poster: 'p4', price: 'от 40 000 ₽', buy: 'Обсудить',
-    lead: 'Реклама, серия рилсов или мультфильм. Цена после брифа.',
-    facts: [['Срок', '3–7 дней'], ['Правки', '2 круга'], ['Права', 'Ваши']],
-    sections: [['Как работаем', ['Бриф и идея', 'Сценарий и раскадровка на согласование', 'Генерация, звук и монтаж', 'Готовый ролик во всех форматах']]]
-  }
+/* ---------- ролики оживают: под курсором на компьютере, в кадре на телефоне ---------- */
+const playCard = (card) => {
+  if (reduce) return;
+  const v = card.querySelector('video');
+  if (!v.src) v.src = v.dataset.src;
+  const p = v.play();
+  if (p) p.then(() => card.classList.add('playing')).catch(() => {});
 };
-const order = Object.keys(items);
-const sheet = document.getElementById('sheet');
-const scrim = document.getElementById('scrim');
-const sheetContent = document.getElementById('sheet-content');
-const toast = document.getElementById('toast');
-let lastFocus = null, pushed = false, toastTimer;
+const stopCard = (card) => { card.querySelector('video').pause(); card.classList.remove('playing'); };
+if (matchMedia('(hover: none)').matches) {
+  const seen = new IntersectionObserver((es) => es.forEach(en => en.isIntersecting ? playCard(en.target) : stopCard(en.target)), { threshold: .7 });
+  reels.querySelectorAll('.reel').forEach(c => seen.observe(c));
+} else {
+  reels.querySelectorAll('.reel').forEach(c => {
+    c.addEventListener('pointerenter', () => playCard(c));
+    c.addEventListener('pointerleave', () => stopCard(c));
+  });
+}
 
-const esc = (t) => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+/* ---------- окно: ролик, книга, курс или бот ---------- */
+const groups = { w: WORKS.map(w => 'w/' + w.id), b: BOOKS.map((_, i) => 'b/' + i), c: COURSES.map((_, i) => 'c/' + i), a: APPS.map((_, i) => 'a/' + i) };
+const lookup = (id) => {
+  const [g, key] = id.split('/');
+  if (g === 'w') return WORKS.find(w => w.id === key);
+  return ({ b: BOOKS, c: COURSES, a: APPS }[g] || [])[+key];
+};
+const sheet = $('sheet'), scrim = $('scrim'), sheetContent = $('sheet-content');
+let lastFocus = null, pushed = false;
+
+const factsHtml = (facts) => `<div class="facts">${facts.filter(f => f[1]).map(([k, v]) => `<div class="fact"><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}</div>`;
+const briefBtn = (label) => `<div class="sheet-buy"><button class="btn btn-solid" data-brief>${esc(label)}</button></div>`;
+
 function render(id) {
-  const it = items[id];
-  const group = order.filter(k => k[0] === id[0]);
-  const i = group.indexOf(id);
-  const prev = items[group[(i - 1 + group.length) % group.length]];
-  const next = items[group[(i + 1) % group.length]];
-  const sections = (it.sections || []).map(([h, body]) =>
-    `<h3>${esc(h)}</h3>` + (Array.isArray(body) ? `<ul>${body.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : `<p>${esc(body)}</p>`)
-  ).join('');
-  sheetContent.innerHTML = `
-    <div class="sheet-cover ${it.poster}"></div>
-    <div class="sheet-body">
-      <div class="sheet-kind">${esc(it.kind)}</div>
-      <h2 id="sheet-title">${esc(it.title)}</h2>
-      <p class="sheet-lead">${esc(it.lead)}</p>
-      <div class="facts">${it.facts.map(([k, v]) => `<div class="fact"><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}</div>
-      ${sections}
-      ${it.price ? `<div class="sheet-buy"><span class="price">${esc(it.price)}${it.old ? `<s>${esc(it.old)}</s>` : ''}</span><button class="btn btn-solid" data-buy>${esc(it.buy)}</button></div>` : ''}
-    </div>
-    <div class="sheet-nav">
-      <button data-go="${group[(i - 1 + group.length) % group.length]}"><small>Назад</small>${esc(prev.title)}</button>
-      <button data-go="${group[(i + 1) % group.length]}"><small>Дальше</small>${esc(next.title)}</button>
+  const it = lookup(id), g = id[0], list = groups[g], i = list.indexOf(id);
+  const prevId = list[(i - 1 + list.length) % list.length], nextId = list[(i + 1) % list.length];
+  let html = '';
+  if (g === 'w') {
+    html = `<div class="sheet-work">
+      <video controls playsinline poster="v/${it.id}.jpg" src="v/${it.id}.mp4"></video>
+      <div class="sheet-body">
+        <div class="sheet-kind">${esc(ROOMS[it.room])}</div>
+        <h2 id="sheet-title">${esc(it.t)}</h2>
+        <p class="sheet-lead">${esc(it.d)}</p>
+        ${factsHtml([['Формат', it.kind], ['Для кого', it.brand], ['Длина', it.len]])}
+        ${briefBtn('Обсудить похожий ролик')}
+      </div></div>`;
+  } else if (g === 'b') {
+    html = `<div class="sheet-cover cover ${coverOf(i)}"><small>${esc(it.k)}</small><div><b>${esc(it.n)}</b><span>${esc(it.u)}</span></div></div>
+      <div class="sheet-body">
+        <div class="sheet-kind">${esc(it.k)}</div>
+        <h2 id="sheet-title">${esc(it.t)}</h2>
+        <p class="sheet-lead">${esc(it.d)}</p>
+        ${factsHtml([['Внутри', it.n + ' ' + it.u], ['Объём', it.pg + ' стр.'], ['Статус', it.draft ? 'В работе' : 'Готова']])}
+      </div>`;
+  } else if (g === 'c') {
+    html = `<div class="sheet-cover cover ${coverOf(i)}"><small>Курс</small><div><b>${it.l || '—'}</b><span>${it.l ? esc(it.u || 'уроков') : 'скоро'}</span></div></div>
+      <div class="sheet-body">
+        <div class="sheet-kind">Курс</div>
+        <h2 id="sheet-title">${esc(it.t)}</h2>
+        <p class="sheet-lead">${esc(it.d)}</p>
+        ${factsHtml([['Для кого', it.w], ['Объём', lessons(it)], ['Статус', 'Готовится к запуску']])}
+      </div>`;
+  } else {
+    html = `<div class="sheet-cover app-cover ${coverOf(i)}">${esc(initial(it.t))}</div>
+      <div class="sheet-body">
+        <div class="sheet-kind">${esc(it.g)}</div>
+        <h2 id="sheet-title">${esc(it.t)}</h2>
+        <p class="sheet-lead">${esc(it.d)}</p>
+        ${briefBtn('Обсудить похожего бота')}
+      </div>`;
+  }
+  sheetContent.innerHTML = html + `<div class="sheet-nav">
+      <button data-go="${prevId}"><small>Назад</small>${esc(lookup(prevId).t)}</button>
+      <button data-go="${nextId}"><small>Дальше</small>${esc(lookup(nextId).t)}</button>
     </div>`;
   sheet.scrollTop = 0;
+  const v = sheetContent.querySelector('video');
+  if (v) { const p = v.play(); if (p) p.catch(() => {}); }
 }
 function show(id) {
-  if (!items[id]) return;
+  if (!lookup(id)) return;
   render(id);
   if (sheet.hidden) {
     lastFocus = document.activeElement;
     sheet.hidden = false;
     document.body.classList.add('locked');
     requestAnimationFrame(() => { sheet.classList.add('open'); scrim.classList.add('open'); });
-    setTimeout(() => document.getElementById('sheet-close').focus(), 50);
+    setTimeout(() => $('sheet-close').focus(), 50);
   }
 }
 function hide() {
   if (sheet.hidden) return;
+  const v = sheetContent.querySelector('video');
+  if (v) v.pause();
   sheet.classList.remove('open'); scrim.classList.remove('open');
   document.body.classList.remove('locked');
-  setTimeout(() => { sheet.hidden = true; }, 450);
+  setTimeout(() => { if (!sheet.classList.contains('open')) { sheet.hidden = true; sheetContent.innerHTML = ''; } }, 450);
   if (lastFocus) lastFocus.focus({ preventScroll: true });
 }
 function open(id, replace) {
-  if (!items[id]) return;
+  if (!lookup(id)) return;
   if (replace) history.replaceState(null, '', '#' + id);
   else { history.pushState(null, '', '#' + id); pushed = true; }
   show(id);
@@ -937,35 +1156,60 @@ function close() {
   if (pushed) { pushed = false; history.back(); }
   else { history.replaceState(null, '', location.pathname + location.search); hide(); }
 }
-const route = () => { const id = location.hash.slice(1); items[id] ? show(id) : hide(); };
+const route = () => { const id = location.hash.slice(1); lookup(id) ? show(id) : hide(); };
 addEventListener('popstate', route);
 
 document.addEventListener('click', (e) => {
   const go = e.target.closest('[data-go]');
   if (go) return open(go.dataset.go, true);
-  if (e.target.closest('[data-buy]')) {
-    toast.textContent = 'Оплата скоро появится. Пока напишите мне в Telegram.';
-    toast.classList.add('show'); clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
-    return;
+  if (e.target.closest('[data-brief]')) {
+    history.replaceState(null, '', location.pathname + location.search); pushed = false; hide();
+    return $('brief').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
   }
-  const a = e.target.closest('a[href^="#p/"], a[href^="#w/"]');
-  if (a) { e.preventDefault(); return open(a.getAttribute('href').slice(1)); }
   const card = e.target.closest('[data-open]');
   if (card) open(card.dataset.open);
 });
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !sheet.hidden) close();
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-open]')) { e.preventDefault(); open(e.target.dataset.open); }
+  if (!sheet.hidden && (e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !e.target.matches('video, input, textarea')) {
+    const b = sheet.querySelectorAll('[data-go]')[e.key === 'ArrowRight' ? 1 : 0];
+    if (b) open(b.dataset.go, true);
+  }
   if (e.key === 'Tab' && !sheet.hidden) {
-    const f = [...sheet.querySelectorAll('button, a[href]')];
+    const f = [...sheet.querySelectorAll('button, a[href], video')];
     if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
     else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
   }
 });
-document.getElementById('sheet-close').addEventListener('click', close);
+$('sheet-close').addEventListener('click', close);
 scrim.addEventListener('click', close);
 route();
+
+/* ---------- бриф: собирает ответы в текст, который можно скопировать ---------- */
+const form = $('f'), briefOut = $('f-out'), briefCopy = $('f-copy'), briefMsg = $('f-msg');
+let briefText = '';
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const val = (id) => $(id).value.trim();
+  const kinds = [...form.querySelectorAll('#f-kind input:checked')].map(x => x.value);
+  briefText = ['Бриф для by elvy',
+    'Имя: ' + (val('f-name') || '—'),
+    'Бренд или продукт: ' + (val('f-brand') || '—'),
+    'Что нужно: ' + (kinds.join(', ') || '—'),
+    'Где выйдет: ' + val('f-where'),
+    'Сроки: ' + val('f-when'),
+    'Идея: ' + (val('f-idea') || '—')].join('\n');
+  briefOut.textContent = briefText;
+  briefOut.classList.add('show');
+  briefCopy.hidden = false;
+  briefMsg.textContent = 'Бриф собран. Скопируйте его и пришлите мне в личные сообщения.';
+});
+briefCopy.addEventListener('click', () => {
+  navigator.clipboard.writeText(briefText).then(
+    () => { briefMsg.textContent = 'Бриф скопирован.'; },
+    () => { briefMsg.textContent = 'Не получилось скопировать. Выделите текст брифа вручную.'; });
+});
 </script>
 </body>
 </html>
