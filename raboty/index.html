@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Felt Dream — works by Elvy</title>
+<meta name="description" content="Felt Dream: a seamless looping AI film. Video and full prompts (Midjourney + MiniMax H3).">
+<meta property="og:title" content="Felt Dream — video + full prompts">
+<meta property="og:description" content="A seamless loop made with Midjourney and MiniMax H3.">
+<meta property="og:type" content="video.other">
+<meta property="og:url" content="https://byelvy.com/raboty/">
+<meta property="og:image" content="https://byelvy.com/raboty/felt-dream.jpg">
+<meta property="og:video" content="https://byelvy.com/raboty/felt-dream.mp4">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{--bg:#07070a;--card:#111116;--line:#26262e;--ink:#ece9e4;--dim:#9a969f;--coral:#e0594a;--slate:#8fa6c4}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+  main{max-width:1040px;margin:0 auto;padding:32px 20px 80px;display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:48px;align-items:start}
+  header{grid-column:1/-1}
+  header a{color:var(--dim);text-decoration:none;font-size:14px;letter-spacing:.08em}
+  h1{margin:12px 0 0;font:400 clamp(40px,8vw,72px)/1.05 Georgia,"Times New Roman",serif}
+  header p{margin:8px 0 0;color:var(--dim)}
+  .film{position:sticky;top:20px}
+  video{display:block;width:100%;aspect-ratio:480/864;border-radius:14px;background:#000}
+  h2{font:400 26px/1.25 Georgia,serif;margin:0 0 8px;color:var(--coral)}
+  h2 small{display:block;font:13px/1.6 -apple-system,sans-serif;color:var(--slate);letter-spacing:.06em}
+  section{margin-bottom:40px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:14px 0}
+  .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line);color:var(--dim);font-size:13px}
+  button{font:inherit;color:var(--ink);background:#1d1d25;border:1px solid var(--line);border-radius:8px;padding:6px 14px;cursor:pointer}
+  button:hover{border-color:var(--coral)}
+  pre{margin:0;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace}
+  @media (max-width:760px){main{grid-template-columns:minmax(0,1fr);gap:28px}.film{position:static;max-width:420px;width:100%;margin:0 auto}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a href="https://byelvy.com/">ELVY · WORKS</a>
+    <h1>Felt Dream</h1>
+    <p>How I made it: video and full prompts.</p>
+  </header>
+
+  <div class="film">
+    <video src="felt-dream.mp4" poster="felt-dream.jpg" controls loop playsinline preload="metadata"></video>
+  </div>
+
+  <div>
+    <section>
+      <h2><small>STEP 1 · MIDJOURNEY · 9:16</small>Frames</h2>
+      <p>Make 7 frames with the same structure: write your scene first, then add the style tail at the end.</p>
+      <div class="box"><div class="bar"><span>Example scene</span><button type="button">Copy</button></div>
+<pre>Surreal fashion art photograph, avant-garde theatre installation. A monumental coral-red felt sculpture of a serene human face with closed eyes, eight times taller than a person, built from thick pleated wool felt with fine ribbed texture, its chin dissolving into wide sculptural fabric folds that spill onto the floor. In front of it, centered, one small standing figure in a long slate-blue pleated robe, chalk-white painted face, holding a slate-blue Japanese paper umbrella.</pre></div>
+      <div class="box"><div class="bar"><span>Style tail, the same for every frame</span><button type="button">Copy</button></div>
+<pre>Only two colors: coral red and slate blue, on pure black background, white salt-like floor. Single soft overhead studio light, deep crushed blacks, soft shadows. Symmetrical central composition. Shot on medium format film, fine grain, slightly soft, 1990s art magazine editorial, Eiko Ishioka costume design, tactile handmade wool felt, real installation not CGI.</pre></div>
+      <p>Ideas for the other scenes: a pleated skirt opening into a giant fan; a row of figures in Noh masks; a giant felt hand holding a tiny person; a pleated spiral; a tower of faces pouring sand.</p>
+    </section>
+
+    <section>
+      <h2><small>STEP 2 · MINIMAX H3 · START &amp; END FRAME</small>Transformations</h2>
+      <p>Use one frame as the start and the next frame as the end.</p>
+      <div class="box"><div class="bar"><span>Prompt</span><button type="button">Copy</button></div>
+<pre>Locked-off camera. [what transforms into what]. Smooth continuous morphing transformation, no cuts, slow graceful fabric motion, only coral red and slate blue on black, white salt floor, film grain.</pre></div>
+      <p>Make the last clip end on your first frame, and the video becomes a seamless loop.</p>
+    </section>
+
+    <section>
+      <h2><small>STEP 3</small>Editing</h2>
+      <p>Trim the frozen start and end of each clip, or you'll get pauses between them. Put each change of scene on a drum hit.</p>
+    </section>
+  </div>
+</main>
+<script>
+document.querySelectorAll('.box button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var pre=b.closest('.box').querySelector('pre');
+    navigator.clipboard.writeText(pre.textContent).then(function(){
+      b.textContent='Copied';
+    },function(){
+      getSelection().selectAllChildren(pre);b.textContent='Selected';
+    }).then(function(){setTimeout(function(){b.textContent='Copy'},1500)});
+  });
+});
+</script>
+</body>
+</html>
