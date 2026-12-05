@@ -9,8 +9,8 @@
 <meta property="og:description" content="A seamless loop made with Midjourney and MiniMax H3.">
 <meta property="og:type" content="video.other">
 <meta property="og:url" content="https://byelvy.com/raboty/">
-<meta property="og:image" content="https://byelvy.com/raboty/felt-dream.jpg">
-<meta property="og:video" content="https://byelvy.com/raboty/felt-dream.mp4">
+<meta property="og:image" content="https://byelvy.com/raboty/felt-dream.jpg?v=2">
+<meta property="og:video" content="https://byelvy.com/raboty/felt-dream.mp4?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <style>
   :root{--bg:#07070a;--card:#111116;--line:#26262e;--ink:#ece9e4;--dim:#9a969f;--coral:#e0594a;--slate:#8fa6c4}
@@ -22,7 +22,7 @@
   h1{margin:12px 0 0;font:400 clamp(40px,8vw,72px)/1.05 Georgia,"Times New Roman",serif}
   header p{margin:8px 0 0;color:var(--dim)}
   .film{position:sticky;top:20px}
-  video{display:block;width:100%;aspect-ratio:480/864;border-radius:14px;background:#000}
+  video{display:block;width:100%;aspect-ratio:9/16;border-radius:14px;background:#000}
   h2{font:400 26px/1.25 Georgia,serif;margin:0 0 8px;color:var(--coral)}
   h2 small{display:block;font:13px/1.6 -apple-system,sans-serif;color:var(--slate);letter-spacing:.06em}
   section{margin-bottom:40px}
@@ -31,6 +31,8 @@
   button{font:inherit;color:var(--ink);background:#1d1d25;border:1px solid var(--line);border-radius:8px;padding:6px 14px;cursor:pointer}
   button:hover{border-color:var(--coral)}
   pre{margin:0;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace}
+  .loop{border-left:3px solid var(--coral);background:var(--card);border-radius:0 12px 12px 0;padding:14px 16px;margin:14px 0}
+  .loop strong{display:block;color:var(--coral)}
   @media (max-width:760px){main{grid-template-columns:minmax(0,1fr);gap:28px}.film{position:static;max-width:420px;width:100%;margin:0 auto}}
 </style>
 </head>
@@ -39,11 +41,11 @@
   <header>
     <a href="https://byelvy.com/">ELVY · WORKS</a>
     <h1>Felt Dream</h1>
-    <p>How I made it: video and full prompts.</p>
+    <p>How I made it: a 23-second seamless loop, video and full prompts.</p>
   </header>
 
   <div class="film">
-    <video src="felt-dream.mp4" poster="felt-dream.jpg" controls loop playsinline preload="metadata"></video>
+    <video src="felt-dream.mp4?v=2" poster="felt-dream.jpg?v=2" controls loop playsinline preload="metadata"></video>
   </div>
 
   <div>
@@ -62,12 +64,18 @@
       <p>Use one frame as the start and the next frame as the end.</p>
       <div class="box"><div class="bar"><span>Prompt</span><button type="button">Copy</button></div>
 <pre>Locked-off camera. [what transforms into what]. Smooth continuous morphing transformation, no cuts, slow graceful fabric motion, only coral red and slate blue on black, white salt floor, film grain.</pre></div>
-      <p>Make the last clip end on your first frame, and the video becomes a seamless loop.</p>
+      <div class="loop">
+        <strong>The loop is the most important part.</strong>
+        The video must end exactly where it starts. Use your very first frame as the end frame of the last clip, so the last frame of the whole video matches the very first one.
+      </div>
+      <div class="box"><div class="bar"><span>Prompt for the last clip (end frame = your first frame)</span><button type="button">Copy</button></div>
+<pre>Locked-off camera. [what transforms back into the opening image]. The video ends exactly where it begins: the last frame is identical to the very first frame, same composition, same pose, same face, same light. Smooth continuous morphing transformation, no cuts, slow graceful fabric motion, only coral red and slate blue on black, white salt floor, film grain.</pre></div>
     </section>
 
     <section>
       <h2><small>STEP 3</small>Editing</h2>
       <p>Trim the frozen start and end of each clip, or you'll get pauses between them. Put each change of scene on a drum hit.</p>
+      <p>After trimming, compare the first and the last frame of the finished video: they must match. Trimming the start of the first clip can break the loop (an eye already half open, a fold already moved).</p>
     </section>
   </div>
 </main>
