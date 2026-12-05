@@ -39,9 +39,16 @@
 </script>
 <style>
 :root { --font: 'Geologica', system-ui, -apple-system, sans-serif; --ease: cubic-bezier(.2, .8, .2, 1); --spring: cubic-bezier(.34, 1.4, .5, 1); }
-[data-palette="dawn"]   { --c1: #8E7CFF; --c2: #FF9EC4; --c3: #7FD3FF; }
-[data-palette="lagoon"] { --c1: #2FC4B2; --c2: #6E8BFF; --c3: #C7F27A; }
-[data-palette="ember"]  { --c1: #FF8A5B; --c2: #F35BA8; --c3: #FFD36E; }
+/* палитры: Aqua Splash (PANTONE 14-4812, цвет 2027 года) в паре с другим цветом.
+   --cs — густой тон пары для кнопок и букв, где светлый цвет не держит белый текст */
+[data-palette="dawn"]    { --c1: #2BAFAE; --c2: #F08DB0; --c3: #B9A3E8; --cs: #D9577F; }
+[data-palette="lagoon"]  { --c1: #2BAFAE; --c2: #F4D83C; --c3: #C6E63F; --cs: #EE9B00; }
+[data-palette="ember"]   { --c1: #2BAFAE; --c2: #F2625E; --c3: #FFB199; }
+[data-palette="lavender"] { --c1: #2BAFAE; --c2: #B08CE0; --c3: #F2A9D0; --cs: #8E62CF; }
+[data-palette="berry"]   { --c1: #26A9A7; --c2: #C2186A; --c3: #F27BB0; }
+[data-palette="lime"]    { --c1: #2BAFAE; --c2: #B8E02E; --c3: #6EC6FF; --cs: #6FA012; }
+[data-palette="orange"]  { --c1: #2BAFAE; --c2: #F5741C; --c3: #FFC26B; }
+[data-palette="navy"]    { --c1: #36B7B6; --c2: #3D63A8; --c3: #9BB8E8; }
 [data-theme="light"] { --bg: #EEF0F7; --ink: #1B1A2E; --ink-2: #55546E; --ink-3: #8A8AA3; --glass: rgba(255,255,255,.42); --glass-strong: rgba(255,255,255,.62); --edge: rgba(255,255,255,.85); --edge-2: rgba(27,26,46,.08); --shadow: 0 12px 40px -12px rgba(60,50,120,.22); --blob-op: .75; }
 [data-theme="dark"]  { --bg: #15132A; --ink: #F1F0FA; --ink-2: #B4B2CC; --ink-3: #7C7A98; --glass: rgba(255,255,255,.06); --glass-strong: rgba(255,255,255,.10); --edge: rgba(255,255,255,.22); --edge-2: rgba(255,255,255,.06); --shadow: 0 20px 50px -16px rgba(0,0,0,.6); --blob-op: .55; }
 *, *::before, *::after { box-sizing: border-box; }
@@ -61,8 +68,8 @@ body { margin: 0; min-height: 100svh; display: grid; place-items: center; paddin
 .gate.show { opacity: 1; transform: none; }
 .gate.shake { animation: shake .45s var(--ease); }
 @keyframes shake { 20% { transform: translateX(-8px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
-.mark { font-weight: 230; font-size: 76px; line-height: .8; letter-spacing: -.07em; margin: 0 0 26px -3px;
-  background: linear-gradient(115deg, var(--ink) 10%, var(--c1) 60%, var(--c2) 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.mark { font-weight: 230; font-size: 76px; line-height: .8; letter-spacing: -.07em; margin: 0 0 8px -3px; padding: 0 .1em .24em 0; width: fit-content;
+  background: linear-gradient(115deg, var(--ink) 10%, var(--c1) 60%, var(--cs, var(--c2)) 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 h1 { margin: 0 0 8px; font-weight: 450; font-size: 26px; letter-spacing: -.025em; }
 p { margin: 0 0 24px; color: var(--ink-2); }
 label { display: block; font-size: 14.5px; color: var(--ink-2); margin-bottom: 8px; }
@@ -73,7 +80,7 @@ input {
 input:focus { outline: none; box-shadow: inset 0 1px 0 var(--edge), inset 0 0 0 1.5px var(--c1); }
 button {
   margin-top: 14px; width: 100%; font: inherit; font-weight: 450; font-size: 17px; color: #fff; padding: 15px 24px; border: 0; border-radius: 999px; cursor: pointer;
-  background: linear-gradient(135deg, color-mix(in oklab, var(--c1) 92%, #000), color-mix(in oklab, var(--c2) 85%, #000));
+  background: linear-gradient(135deg, color-mix(in oklab, var(--c1) 92%, #000), color-mix(in oklab, var(--cs, var(--c2)) 85%, #000));
   box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 10px 30px -10px color-mix(in oklab, var(--c1) 70%, transparent);
   transition: transform .5s var(--spring), opacity .3s;
 }
