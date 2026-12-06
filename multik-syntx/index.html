@@ -91,8 +91,70 @@ button:disabled { opacity: .6; cursor: progress; transform: none; }
 .msg { min-height: 1.5em; margin: 14px 0 0; font-size: 15px; color: var(--ink-2); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001s !important; transition-duration: .001s !important; } }
 </style>
+<!--ev:css--><style>
+/* общая шапка и подвал сайта: одинаковые на всех страницах, кроме главной (у неё своя такая же) */
+.ev-nav, .ev-foot {
+  --ev-ink: #1B1A2E; --ev-ink-2: #55546E; --ev-ink-3: #8A8AA3;
+  --ev-glass: rgba(255,255,255,.55); --ev-edge: rgba(255,255,255,.85); --ev-line: rgba(27,26,46,.08);
+  --ev-a: #2BAFAE; --ev-b: #D2913A;
+  font-family: 'Geologica', system-ui, -apple-system, sans-serif; font-weight: 400; -webkit-font-smoothing: antialiased;
+}
+.ev-dark .ev-nav, .ev-dark .ev-foot, [data-theme="dark"] .ev-nav, [data-theme="dark"] .ev-foot {
+  --ev-ink: #F1F0FA; --ev-ink-2: #B4B2CC; --ev-ink-3: #7C7A98;
+  --ev-glass: rgba(255,255,255,.07); --ev-edge: rgba(255,255,255,.14); --ev-line: rgba(255,255,255,.08);
+}
+.ev-nav {
+  position: sticky; top: 12px; z-index: 50; box-sizing: border-box;
+  width: min(1180px, calc(100% - 32px)); margin: 12px auto 0; padding: 8px 8px 8px 22px;
+  display: flex; align-items: center; gap: 18px; border-radius: 22px;
+  background: var(--ev-glass); -webkit-backdrop-filter: blur(22px) saturate(170%); backdrop-filter: blur(22px) saturate(170%);
+  box-shadow: 0 10px 30px rgba(20,18,40,.12), inset 0 1px 0 var(--ev-edge), inset 0 0 0 1px var(--ev-line);
+}
+.ev-nav a { text-decoration: none; }
+.ev-logo { color: var(--ev-ink); font-size: 19px; font-weight: 500; letter-spacing: -.03em; white-space: nowrap; }
+.ev-logo span { font-weight: 300; color: var(--ev-ink-3); }
+.ev-links { display: flex; gap: 2px; margin: 0 auto; }
+.ev-links a { color: var(--ev-ink-2); font-size: 15px; padding: 9px 13px; border-radius: 14px; white-space: nowrap; transition: color .2s, background .2s; }
+.ev-links a:hover { color: var(--ev-ink); background: var(--ev-line); }
+.ev-links a.on { color: var(--ev-ink); background: var(--ev-glass); box-shadow: inset 0 0 0 1px var(--ev-line); }
+.ev-cta { color: #fff; font-size: 15px; font-weight: 500; padding: 11px 20px; border-radius: 16px; white-space: nowrap;
+  background: linear-gradient(115deg, var(--ev-a), var(--ev-b)); box-shadow: 0 6px 18px rgba(43,175,174,.28); transition: transform .3s; }
+.ev-cta:hover { transform: translateY(-1px); }
+.ev-foot {
+  box-sizing: border-box; width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 48px 6px 40px;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap;
+  font-size: 14px; color: var(--ev-ink-3); border-top: 1px solid var(--ev-line);
+}
+.ev-foot-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.ev-foot-links a { color: var(--ev-ink-2); text-decoration: none; }
+.ev-foot-links a:hover { color: var(--ev-ink); }
+@media (max-width: 900px) {
+  .ev-nav { position: relative; top: 0; flex-wrap: wrap; padding: 10px 10px 8px 18px; gap: 8px; }
+  .ev-cta { margin-left: auto; padding: 9px 16px; font-size: 14px; }
+  .ev-links { order: 3; width: 100%; margin: 0 -10px 0 -18px; padding: 0 10px 0 12px; overflow-x: auto; scrollbar-width: none; box-sizing: content-box; }
+  .ev-links::-webkit-scrollbar { display: none; }
+  .ev-links a { font-size: 14px; padding: 7px 10px; }
+  .ev-foot { flex-direction: column; align-items: flex-start; padding-top: 36px; }
+}
+
+body { grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr); padding: 0 16px; }
+.ev-nav, .ev-foot { justify-self: center; width: min(1180px, 100%); }
+.gate { margin: 24px 0; }</style><!--/ev:css-->
 </head>
 <body>
+<!--ev:nav--><nav class="ev-nav" aria-label="Меню сайта">
+  <a class="ev-logo" href="/"><span>by</span> elvy</a>
+  <div class="ev-links">
+    <a href="/#works" data-k="works">Работы</a>
+    <a href="/#about" data-k="about">Обо мне</a>
+    <a href="/trenazhery/" data-k="trenazhery">Тренажёры</a>
+    <a href="/#books" data-k="books">Книги</a>
+    <a href="/#courses" data-k="courses">Курсы</a>
+    <a href="/#apps" data-k="apps">Боты</a>
+    <a href="/#cost" data-k="cost">Стоимость</a>
+  </div>
+  <a class="ev-cta" href="/#brief">Обсудить проект</a>
+</nav><!--/ev:nav-->
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <form class="gate" id="gate" autocomplete="off">
   <div class="mark" aria-hidden="true">elvy</div>
@@ -156,5 +218,9 @@ button:disabled { opacity: .6; cursor: progress; transform: none; }
   }
 })();
 </script>
+<!--ev:foot--><footer class="ev-foot">
+  <span>© 2026 by elvy</span>
+  <span class="ev-foot-links"><a href="https://t.me/elvira_tseitlin" target="_blank" rel="noopener">Telegram</a><a href="https://wa.me/79269749007" target="_blank" rel="noopener">WhatsApp</a><a href="https://instagram.com/elvy_life" target="_blank" rel="noopener">Instagram</a><a href="mailto:hello@byelvy.com">hello@byelvy.com</a></span>
+</footer><!--/ev:foot-->
 </body>
 </html>
