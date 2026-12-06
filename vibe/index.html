@@ -2,6 +2,9 @@
 <html lang="ru" data-theme="light" data-palette="dawn">
 <head>
 <meta charset="utf-8">
+<!--ev:alt--><link rel="alternate" hreflang="ru" href="https://byelvy.com/vibe/"><link rel="alternate" hreflang="en" href="https://byelvy.com/vibe/en.html">
+<script>(function(){var L="ru";try{var w=localStorage.getItem('ev-lang');if(w&&w!==L&&!/[?&]lang=/.test(location.search))location.replace("/vibe/en.html"+location.hash);}catch(e){}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-lang]');if(a)try{localStorage.setItem('ev-lang',a.dataset.lang);}catch(e){}},true);})();</script><!--/ev:alt-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>by elvy</title>
 <meta name="robots" content="noindex, nofollow">
@@ -120,6 +123,9 @@ button:disabled { opacity: .6; cursor: progress; transform: none; }
 .ev-cta { color: #fff; font-size: 15px; font-weight: 500; padding: 11px 20px; border-radius: 16px; white-space: nowrap;
   background: linear-gradient(115deg, var(--ev-a), var(--ev-b)); box-shadow: 0 6px 18px rgba(43,175,174,.28); transition: transform .3s; }
 .ev-cta:hover { transform: translateY(-1px); }
+.ev-lang { color: var(--ev-ink-2); font-size: 13px; font-weight: 600; letter-spacing: .06em; padding: 9px 11px; border-radius: 12px;
+  box-shadow: inset 0 0 0 1px var(--ev-line); transition: color .2s, background .2s; }
+.ev-lang:hover { color: var(--ev-ink); background: var(--ev-line); }
 .ev-foot {
   box-sizing: border-box; width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 48px 6px 40px;
   display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap;
@@ -130,7 +136,8 @@ button:disabled { opacity: .6; cursor: progress; transform: none; }
 .ev-foot-links a:hover { color: var(--ev-ink); }
 @media (max-width: 900px) {
   .ev-nav { position: relative; top: 0; flex-wrap: wrap; padding: 10px 10px 8px 18px; gap: 8px; }
-  .ev-cta { margin-left: auto; padding: 9px 16px; font-size: 14px; }
+  .ev-lang { margin-left: auto; padding: 8px 10px; }
+  .ev-cta { padding: 9px 16px; font-size: 14px; }
   .ev-links { order: 3; width: 100%; margin: 0 -10px 0 -18px; padding: 0 10px 0 12px; overflow-x: auto; scrollbar-width: none; box-sizing: content-box; }
   .ev-links::-webkit-scrollbar { display: none; }
   .ev-links a { font-size: 14px; padding: 7px 10px; }
@@ -153,6 +160,7 @@ body { grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr);
     <a href="/#apps" data-k="apps">Боты</a>
     <a href="/#cost" data-k="cost">Стоимость</a>
   </div>
+  <!--ev:lang--><a class="ev-lang" href="/vibe/en.html" hreflang="en" lang="en" data-lang="en" aria-label="English version">EN</a><!--/ev:lang-->
   <a class="ev-cta" href="/#brief">Обсудить проект</a>
 </nav><!--/ev:nav-->
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
