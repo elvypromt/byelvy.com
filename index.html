@@ -476,6 +476,20 @@ section { scroll-margin-top: 100px; }
 .cost h2 { margin: 0 0 20px; font-weight: 300; font-size: clamp(36px, 4.6vw, 60px); line-height: 1.02; letter-spacing: -.045em; }
 .cost p { margin: 0 0 16px; color: var(--ink-2); max-width: 44ch; }
 .cost .note { color: var(--ink); font-weight: 420; }
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: 48px; align-items: start; }
+.about h2 { margin: 0 0 24px; font-weight: 300; font-size: clamp(40px, 5.4vw, 72px); line-height: 1; letter-spacing: -.045em; }
+.about p { margin: 0 0 16px; color: var(--ink-2); max-width: 52ch; }
+.about .note { color: var(--ink); font-weight: 420; }
+.me-facts { margin: 0; padding: 10px; list-style: none; }
+.me-facts li { display: grid; gap: 6px; padding: 22px 22px; }
+.me-facts li + li { box-shadow: inset 0 1px 0 var(--edge-2); }
+.me-facts b { font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.15; padding-bottom: .06em; letter-spacing: -.04em; background: linear-gradient(135deg, var(--c1), var(--c2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.me-facts span { font-size: 15px; color: var(--ink-2); }
+.contacts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
+.foot-links a { color: var(--ink-2); text-decoration: none; }
+.foot-links a:hover { color: var(--ink); }
+@media (max-width: 900px) { .about { grid-template-columns: 1fr; gap: 28px; } }
 .fac { margin: 0; padding: 10px; list-style: none; }
 .fac li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; align-items: center; padding: 18px 20px; }
 .fac li + li { box-shadow: inset 0 1px 0 var(--edge-2); }
@@ -735,6 +749,7 @@ a.file { text-decoration: none; }
   <div class="nav-links">
     <span class="nav-pill" aria-hidden="true"></span>
     <a href="#works">Работы</a>
+    <a href="#about">Обо мне</a>
     <a href="trenazhery/">Тренажёры</a>
     <a href="#books">Книги</a>
     <a href="#courses">Курсы</a>
@@ -785,6 +800,25 @@ a.file { text-decoration: none; }
     </div>
     <div class="chips" id="rooms" role="group" aria-label="Разделы работ"></div>
     <div class="reels" id="reels"></div>
+  </section>
+
+  <section class="block" id="about">
+    <div class="about">
+      <div class="reveal">
+        <h2>Обо мне</h2>
+        <p>Меня зовут Эльвира. Я из России, живу на острове Самуи в Таиланде.</p>
+        <p>Фотографией занимаюсь 30 лет, потом начала снимать и видео, работала оператором на сериале. На «Белом лотосе» (HBO) была директором массовки и сама снималась в кадре. Снималась и в сериале Netflix «The Believers». Я видела изнутри, как работают съёмочные группы больших сериалов и рекламы, и этот опыт переношу в каждый ролик.</p>
+        <p>Больше 20 лет веду свой блог, поэтому знаю, почему один ролик досматривают, а другой пролистывают. Один из моих роликов набрал 5 миллионов просмотров.</p>
+        <p>Последний год делаю видео нейросетями: рекламу, кино-сцены, мультфильмы и моушн. Работаю с Claude, Blender, Higgsfield и всеми основными нейросетями для видео. Делаю ролики для стартапов и брендов.</p>
+        <p class="note">Нейросети для меня новый инструмент. А свет, кадр, игру актёра и монтаж я 30 лет учила на настоящих съёмках.</p>
+      </div>
+      <ul class="me-facts glass">
+        <li><b>30 лет</b><span>в фото- и видеосъёмке</span></li>
+        <li><b>HBO и Netflix</b><span>«Белый лотос» и «The Believers»: работа на площадке и съёмки в кадре</span></li>
+        <li><b>20+ лет</b><span>веду свой блог</span></li>
+        <li><b>5 млн</b><span>просмотров у одного ролика</span></li>
+      </ul>
+    </div>
   </section>
 
   <section class="block" id="books">
@@ -864,7 +898,13 @@ a.file { text-decoration: none; }
     <div class="brief glass">
       <div>
         <h2>Обсудить проект</h2>
-        <p>Ответьте на несколько вопросов. Из ответов соберётся бриф: скопируйте его и пришлите мне в личные сообщения. В ответ придёт идея и расчёт.</p>
+        <p>Ответьте на несколько вопросов. Из ответов соберётся бриф: скопируйте его и пришлите мне в Telegram, WhatsApp или на почту. В ответ придёт идея и расчёт.</p>
+        <div class="contacts">
+          <a class="btn btn-solid" href="https://t.me/elvira_tseitlin" target="_blank" rel="noopener">Telegram</a>
+          <a class="btn" href="https://wa.me/79269749007" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn" href="https://instagram.com/elvy_life" target="_blank" rel="noopener">Instagram</a>
+          <a class="btn" href="mailto:hello@byelvy.com">hello@byelvy.com</a>
+        </div>
       </div>
       <form class="form" id="f">
         <div class="two">
@@ -899,7 +939,7 @@ a.file { text-decoration: none; }
 
 <footer>
   <span>© 2026 by elvy</span>
-  <span>ИИ-видео, книги, курсы и боты</span>
+  <span class="foot-links"><a href="https://t.me/elvira_tseitlin" target="_blank" rel="noopener">Telegram</a><a href="https://wa.me/79269749007" target="_blank" rel="noopener">WhatsApp</a><a href="https://instagram.com/elvy_life" target="_blank" rel="noopener">Instagram</a><a href="mailto:hello@byelvy.com">hello@byelvy.com</a></span>
   <button type="button" id="logout">Выйти</button>
 </footer>
 <script>try{if(!localStorage.getItem('elvy-key'))document.getElementById('logout').hidden=true;}catch(e){}</script>
@@ -1460,7 +1500,7 @@ form.addEventListener('submit', (e) => {
   briefOut.textContent = briefText;
   briefOut.classList.add('show');
   briefCopy.hidden = false;
-  briefMsg.textContent = 'Бриф собран. Скопируйте его и пришлите мне в личные сообщения.';
+  briefMsg.textContent = 'Бриф собран. Скопируйте его и пришлите мне в Telegram, WhatsApp или на почту.';
 });
 briefCopy.addEventListener('click', () => {
   navigator.clipboard.writeText(briefText).then(
