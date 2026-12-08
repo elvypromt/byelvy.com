@@ -1573,7 +1573,7 @@ form.addEventListener('submit', (e) => {
 });
 briefCopy.addEventListener('click', () => {
   navigator.clipboard.writeText(briefText).then(
-    () => { briefMsg.textContent = 'Brief copied.';  location.href = 'https://t.me/elvira_tseitlin'; },
+    () => { briefMsg.textContent = 'Brief copied.';  const tgw = window.Telegram && window.Telegram.WebApp; if (tgw && tgw.openTelegramLink) tgw.openTelegramLink('https://t.me/elvira_tseitlin'); else location.href = 'https://t.me/elvira_tseitlin'; },
     () => { briefMsg.textContent = 'Couldn’t copy. Select the brief text by hand.'; });
 });
 </script>
