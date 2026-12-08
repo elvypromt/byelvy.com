@@ -942,12 +942,46 @@ document.addEventListener('DOMContentLoaded',function(){all(document);new Mutati
             <select id="f-when"><option>Within a month</option><option>In 1–2 weeks</option><option>Urgent, in a few days</option><option>Flexible</option></select>
           </label>
         </div>
+        <div class="two">
+          <label for="f-len">Video length
+            <select id="f-len"><option>Up to 15 seconds</option><option>15–30 seconds</option><option>30–60 seconds</option><option>Over a minute</option><option>Not sure yet</option></select>
+          </label>
+          <label for="f-fmt">Frame format
+            <select id="f-fmt"><option>Vertical 9:16</option><option>Horizontal 16:9</option><option>Square 1:1</option><option>Both</option></select>
+          </label>
+        </div>
+        <fieldset>
+          <legend>Mood</legend>
+          <div class="kinds" id="f-mood"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Sound and voice</legend>
+          <div class="kinds" id="f-voice"></div>
+        </fieldset>
+        <label for="f-goal">What should the viewer do after watching
+          <input type="text" id="f-goal" placeholder="For example: buy, follow, book, remember the brand">
+        </label>
+        <label for="f-refs">References: links to videos and images you like
+          <textarea id="f-refs" placeholder="Pinterest, Instagram, YouTube, Google Drive. One link per line. Add what you like about each."></textarea>
+        </label>
+        <fieldset>
+          <legend>What you already have</legend>
+          <div class="kinds" id="f-have"></div>
+        </fieldset>
+        <div class="two">
+          <label for="f-budget">Budget, if you have one
+            <input type="text" id="f-budget" placeholder="For example: $500">
+          </label>
+          <label for="f-contact">How to reach you
+            <input type="text" id="f-contact" placeholder="Telegram, WhatsApp or email">
+          </label>
+        </div>
         <label for="f-idea">The idea in your own words
           <textarea id="f-idea" placeholder="For example: a video for a new collection launch, the heroine walks through the city at night"></textarea>
         </label>
         <div class="actions">
           <button class="btn btn-solid" type="submit">Build the brief</button>
-          <button class="btn" type="button" id="f-copy" hidden>Copy the brief</button>
+          <button class="btn" type="button" id="f-copy" hidden>Copy and open Telegram</button>
         </div>
         <pre class="brief-out" id="f-out" aria-live="polite"></pre>
         <div class="brief-msg" id="f-msg" role="status"></div>
@@ -1122,6 +1156,11 @@ $('fac').innerHTML = FACTORS.map(([b, s, n]) =>
   `<li><b>${esc(b)}</b><span>${esc(s)}</span><i role="img" aria-label="Effect on price: ${n} of 4">${[1, 2, 3, 4].map(k => `<u class="${k <= n ? 'on' : ''}"></u>`).join('')}</i></li>`).join('');
 
 $('f-kind').innerHTML = KINDS.map(k => `<label><input type="checkbox" value="${esc(k)}"><span>${esc(k)}</span></label>`).join('');
+const MOODS = ['Cinematic', 'Warm and cozy', 'Bold and bright', 'Luxury', 'Funny', 'Mysterious', 'Minimal', 'Fairy-tale'];
+const VOICES = ['Voice-over', 'Character speaks on camera', 'Music only', 'On-screen captions'];
+const HAVE = ['Logo', 'Product photos or video', 'Own character or mascot', 'Ready script', 'Nothing yet, need an idea'];
+const chipsHtml = (list) => list.map(k => `<label><input type="checkbox" value="${esc(k)}"><span>${esc(k)}</span></label>`).join('');
+$('f-mood').innerHTML = chipsHtml(MOODS); $('f-voice').innerHTML = chipsHtml(VOICES); $('f-have').innerHTML = chipsHtml(HAVE);
 </script>
 
 <script>
@@ -1509,6 +1548,7 @@ let briefText = '';
 form.addEventListener('submit', (e) => {
   e.preventDefault();
   const val = (id) => $(id).value.trim();
+  const picked = (id) => [...form.querySelectorAll('#' + id + ' input:checked')].map(x => x.value).join(', ');
   const kinds = [...form.querySelectorAll('#f-kind input:checked')].map(x => x.value);
   briefText = ['Brief for by elvy',
     'Name: ' + (val('f-name') || '—'),
@@ -1516,15 +1556,24 @@ form.addEventListener('submit', (e) => {
     'What you need: ' + (kinds.join(', ') || '—'),
     'Where it will run: ' + val('f-where'),
     'Timing: ' + val('f-when'),
+    'Length: ' + val('f-len'),
+    'Format: ' + val('f-fmt'),
+    'Mood: ' + (picked('f-mood') || '—'),
+    'Sound and voice: ' + (picked('f-voice') || '—'),
+    'Goal: ' + (val('f-goal') || '—'),
+    'References: ' + (val('f-refs') || '—'),
+    'Already have: ' + (picked('f-have') || '—'),
+    'Budget: ' + (val('f-budget') || '—'),
+    'Contact: ' + (val('f-contact') || '—'),
     'Idea: ' + (val('f-idea') || '—')].join('\n');
   briefOut.textContent = briefText;
   briefOut.classList.add('show');
   briefCopy.hidden = false;
-  briefMsg.textContent = 'Your brief is ready. Copy it and send it to me on Telegram, WhatsApp or by email.';
+  briefMsg.textContent = 'Your brief is ready. Tap “Copy and open Telegram”, paste the brief into the chat and attach files there: logo, photos, references.';
 });
 briefCopy.addEventListener('click', () => {
   navigator.clipboard.writeText(briefText).then(
-    () => { briefMsg.textContent = 'Brief copied.'; },
+    () => { briefMsg.textContent = 'Brief copied.';  location.href = 'https://t.me/elvira_tseitlin'; },
     () => { briefMsg.textContent = 'Couldn’t copy. Select the brief text by hand.'; });
 });
 </script>

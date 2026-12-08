@@ -934,12 +934,46 @@ a.file { text-decoration: none; }
             <select id="f-when"><option>В течение месяца</option><option>За 1–2 недели</option><option>Срочно, за несколько дней</option><option>Сроки гибкие</option></select>
           </label>
         </div>
+        <div class="two">
+          <label for="f-len">Длина ролика
+            <select id="f-len"><option>До 15 секунд</option><option>15–30 секунд</option><option>30–60 секунд</option><option>Больше минуты</option><option>Пока не знаю</option></select>
+          </label>
+          <label for="f-fmt">Формат кадра
+            <select id="f-fmt"><option>Вертикальный 9:16</option><option>Горизонтальный 16:9</option><option>Квадрат 1:1</option><option>Нужны оба</option></select>
+          </label>
+        </div>
+        <fieldset>
+          <legend>Настроение</legend>
+          <div class="kinds" id="f-mood"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Звук и голос</legend>
+          <div class="kinds" id="f-voice"></div>
+        </fieldset>
+        <label for="f-goal">Что зритель должен сделать после ролика
+          <input type="text" id="f-goal" placeholder="Например: купить, подписаться, записаться, запомнить бренд">
+        </label>
+        <label for="f-refs">Референсы: ссылки на ролики и картинки, которые нравятся
+          <textarea id="f-refs" placeholder="Pinterest, Instagram, YouTube, Google Диск. Каждую ссылку с новой строки. Можно написать, что именно нравится."></textarea>
+        </label>
+        <fieldset>
+          <legend>Что у вас уже есть</legend>
+          <div class="kinds" id="f-have"></div>
+        </fieldset>
+        <div class="two">
+          <label for="f-budget">Бюджет, если уже есть
+            <input type="text" id="f-budget" placeholder="Например: 50 000 ₽ или $500">
+          </label>
+          <label for="f-contact">Как с вами связаться
+            <input type="text" id="f-contact" placeholder="Telegram, WhatsApp или почта">
+          </label>
+        </div>
         <label for="f-idea">Идея своими словами
           <textarea id="f-idea" placeholder="Например: ролик к запуску новой коллекции, героиня идёт по ночному городу"></textarea>
         </label>
         <div class="actions">
           <button class="btn btn-solid" type="submit">Собрать бриф</button>
-          <button class="btn" type="button" id="f-copy" hidden>Скопировать бриф</button>
+          <button class="btn" type="button" id="f-copy" hidden>Скопировать и открыть Telegram</button>
         </div>
         <pre class="brief-out" id="f-out" aria-live="polite"></pre>
         <div class="brief-msg" id="f-msg" role="status"></div>
@@ -1114,6 +1148,11 @@ $('fac').innerHTML = FACTORS.map(([b, s, n]) =>
   `<li><b>${esc(b)}</b><span>${esc(s)}</span><i role="img" aria-label="Влияние на цену: ${n} из 4">${[1, 2, 3, 4].map(k => `<u class="${k <= n ? 'on' : ''}"></u>`).join('')}</i></li>`).join('');
 
 $('f-kind').innerHTML = KINDS.map(k => `<label><input type="checkbox" value="${esc(k)}"><span>${esc(k)}</span></label>`).join('');
+const MOODS = ['Как в кино', 'Тепло и уютно', 'Ярко и дерзко', 'Дорого и роскошно', 'Смешно', 'Загадочно', 'Минимализм', 'Сказочно'];
+const VOICES = ['Голос за кадром', 'Герой говорит в кадре', 'Только музыка', 'Титры на экране'];
+const HAVE = ['Логотип', 'Фото или видео продукта', 'Свой персонаж или маскот', 'Готовый сценарий', 'Ничего, нужна идея'];
+const chipsHtml = (list) => list.map(k => `<label><input type="checkbox" value="${esc(k)}"><span>${esc(k)}</span></label>`).join('');
+$('f-mood').innerHTML = chipsHtml(MOODS); $('f-voice').innerHTML = chipsHtml(VOICES); $('f-have').innerHTML = chipsHtml(HAVE);
 </script>
 
 <script>
@@ -1501,6 +1540,7 @@ let briefText = '';
 form.addEventListener('submit', (e) => {
   e.preventDefault();
   const val = (id) => $(id).value.trim();
+  const picked = (id) => [...form.querySelectorAll('#' + id + ' input:checked')].map(x => x.value).join(', ');
   const kinds = [...form.querySelectorAll('#f-kind input:checked')].map(x => x.value);
   briefText = ['Бриф для by elvy',
     'Имя: ' + (val('f-name') || '—'),
@@ -1508,15 +1548,24 @@ form.addEventListener('submit', (e) => {
     'Что нужно: ' + (kinds.join(', ') || '—'),
     'Где выйдет: ' + val('f-where'),
     'Сроки: ' + val('f-when'),
+    'Длина: ' + val('f-len'),
+    'Формат: ' + val('f-fmt'),
+    'Настроение: ' + (picked('f-mood') || '—'),
+    'Звук и голос: ' + (picked('f-voice') || '—'),
+    'Цель ролика: ' + (val('f-goal') || '—'),
+    'Референсы: ' + (val('f-refs') || '—'),
+    'Уже есть: ' + (picked('f-have') || '—'),
+    'Бюджет: ' + (val('f-budget') || '—'),
+    'Связь: ' + (val('f-contact') || '—'),
     'Идея: ' + (val('f-idea') || '—')].join('\n');
   briefOut.textContent = briefText;
   briefOut.classList.add('show');
   briefCopy.hidden = false;
-  briefMsg.textContent = 'Бриф собран. Скопируйте его и пришлите мне в Telegram, WhatsApp или на почту.';
+  briefMsg.textContent = 'Бриф собран. Нажмите «Скопировать и открыть Telegram», вставьте бриф в чат и туда же приложите файлы: логотип, фото, референсы.';
 });
 briefCopy.addEventListener('click', () => {
   navigator.clipboard.writeText(briefText).then(
-    () => { briefMsg.textContent = 'Бриф скопирован.'; },
+    () => { briefMsg.textContent = 'Бриф скопирован.';  location.href = 'https://t.me/elvira_tseitlin'; },
     () => { briefMsg.textContent = 'Не получилось скопировать. Выделите текст брифа вручную.'; });
 });
 </script>
